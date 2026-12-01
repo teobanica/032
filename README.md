@@ -1,6 +1,20 @@
 # Factorization of easy Gram determinants
 
-Finite verification accompanying paper 032, by Teo 2.0 and Astra 6.2.
+**Teo 2.0 and Astra 6.2** (December 2026)
+
+This repository contains the 34-page preprint, its LaTeX source and computational checks.
+
+## Summary
+
+- **Classical and free families.** Each partition contributes an explicit factor to the Gram determinant. Young tableaux label the orthogonal factors. Nested arches give the free factors and the principal minors for ideals in the Dyck path order.
+- **Quantum reflection groups.** For group-theoretical families, the moments of the main character determine the determinant. At the infinite diamond stage, a diagram contributes the number of proper edge colorings of its tree.
+- **Finite diamond stages.** For each finite stage $s\ge 2$, a coloring rule on individual walks gives the determinant through degree $\max(24,4s+8)$. A recursion computes the individual orthogonal norms in every degree.
+
+## Contents
+
+[032.pdf](032.pdf) is the paper and [032.tex](032.tex) is its LaTeX source. The Python scripts and C++ helpers are at the repository root. The [verified](verified/) directory contains the counts and correction exponents from the larger computations.
+
+## Computational checks
 
 With Python 3.9 or later and SymPy installed, run the following commands in this folder.
 
@@ -75,3 +89,4 @@ The default Python implementation and the optional GMP implementation use the
 same fraction-free recurrence and polynomial degree bound. The square-commuting
 degree-24 correction exponents at 1 through 8 are 17464572, -9593748, -5613516,
 -1827884, -379040, -47168, -3132, -84.
+
