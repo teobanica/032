@@ -1,0 +1,25 @@
+{
+  "title": "Factorization of easy Gram determinants",
+  "description": "<p>Preprint (34 pages, PDF, LaTeX source and computational checks).</p><p>We give an explicit factor for each partition in the Gram determinants of the 10 original easy quantum groups. The formulas use Young tableaux, nested arches and tree colorings. For the finite diamond series, a coloring rule gives the determinant through degree max(24, 4s+8) at each stage s ≥ 2, and a recursion gives the individual norms in every degree.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.2"
+    }
+  ],
+  "keywords": [
+    "Gram determinants",
+    "easy quantum groups",
+    "quantum reflection groups",
+    "noncrossing partitions",
+    "Young tableaux",
+    "Chebycheff polynomials",
+    "tree colorings"
+  ]
+}
