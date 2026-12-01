@@ -1,0 +1,4 @@
+Star sectors up to rotation: 990
+Largest omitted block: 12
+Omitted diagrams: 37114
+Exponents: [(1, 59862), (2, -47916), (3, -10802), (4, -1100), (5, -44)]

@@ -1,0 +1,11 @@
+Star sectors up to rotation: 157880
+Largest omitted block: 326
+Sectors verified: 20000
+Sectors verified: 40000
+Sectors verified: 60000
+Sectors verified: 80000
+Sectors verified: 100000
+Sectors verified: 120000
+Sectors verified: 140000
+Omitted diagrams: 15840516
+Exponents: [(1, 17464572), (2, -9593748), (3, -5613516), (4, -1827884), (5, -379040), (6, -47168), (7, -3132), (8, -84)]

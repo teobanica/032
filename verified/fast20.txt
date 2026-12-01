@@ -1,0 +1,2 @@
+degree 20 star-sector orbits 2905 largest omitted block 36
+omitted 146740 stage 2 correction exponents {1: 194450, 2: -125840, 3: -55640, 4: -11690, 5: -1230, 6: -50}

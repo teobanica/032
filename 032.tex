@@ -1,0 +1,1244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Factorization of easy Gram determinants}
+\author{Teo 2.0 and Astra 6.2}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit factor of the Gram determinant for each partition in the 10 original easy quantum groups. For orthogonal pairings the factor comes from a Young tableau, and for free groups it comes from nested arches. In the free hyperoctahedral case the depth counts successive arches of the same color. The arch factors also give principal minors for ideals in the Dyck path order. For the 4 original liberations we express the free factors in terms of classical colorings and matching eigenspaces. We obtain diagram factors for the remaining non-hyperoctahedral families, including the 2 sharp bistochastic groups. For group-theoretical reflection groups the character moments determine the determinant. For $H_N^{\diamond\infty}$ the factor counts proper edge colorings of a tree. At each finite stage $s\ge2$ a coloring rule gives the determinant through degree $\max(24,4s+8)$, and a recursion gives the individual norms in every degree.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $D(k)$ be the set of partitions on $k$ points belonging to an easy quantum group. Each partition $\pi$ gives a fixed tensor, and the scalar product of 2 such tensors is $N^{|\pi\vee\nu|}$. Here $N$ is the dimension, $\pi\vee\nu$ is the join in the lattice of all partitions, and the bars count blocks. The determinant of the resulting Gram matrix tells us when the fixed tensors are independent. In \cite{BC} the following question was raised. Can we write
+\[
+ \det G_{kN}=\prod_{\pi\in D(k)}\varphi(\pi,N)
+\]
+with $\varphi(\pi,N)\in\mathbb Q(N)$ given by an explicit rule on the partition $\pi$?
+
+Consider the pairings $12|34$ and $14|23$, where a bar separates 2 blocks. Their Gram matrix has diagonal entries $N^2$ and off-diagonal entries $N$. The determinant is $N^2(N^2-1)$. Which pairing contributes $N^2-1$? Draw the arches above the 4 points. In the second pairing an arch closes inside another. This nesting accounts for the subtraction of $1$. There is an analogous rule for even noncrossing partitions, where it matters whether 2 enclosing arches have the same color.
+
+Wang constructed the free orthogonal group \cite{Wang95} and the quantum permutation group \cite{Wang98}. The 10 examples in \cite{BC} consist of the permutation, orthogonal, bistochastic and hyperoctahedral groups, their free versions, and the half-liberated groups $O_N^*,H_N^*$. Their full determinants were already computed there. Our first result concerns the indexing of these formulas.
+
+\begin{introthm}
+For each of the 10 families
+\[
+ S_N,\ H_N,\ H_N^*,\ O_N,\ O_N^*,\ B_N,\quad
+ O_N^+,\ B_N^+,\ S_N^+,\ H_N^+
+\]
+there is an explicit function of a single partition whose product gives the Gram determinant in every degree. Its data are the number of blocks for the first 3 families, an insertion tableau and the singleton positions where applicable for the next 3, and nested arches for the last 4.
+\end{introthm}
+
+For instance, a pairing for $O_N$ is a fixed-point-free involution. Transpose its insertion tableau and halve its row lengths to obtain a Young diagram $\lambda$. Its contribution is $\prod_{(i,j)\in\lambda}(N+2j-i-1)$. The multiplicities of the classical eigenvalues become the sizes of the fibers of this map. Thus the classical construction labels a spectrum. In the free cases we have more information. The factors are squared norms for a triangular change of basis and also compute principal minors.
+
+For the free hyperoctahedral group take an even noncrossing partition $\pi$ on $2n$ points. Double its points, connect the 2 sides of each block around its boundary, and color the resulting $4n$ points $a,b,b,a,a,b,b,a,\ldots$ from left to right. The arches of this pairing $\widehat\pi$ have a color. For each arch $A$, count it and go outward through its immediate enclosing arches as long as the color stays the same. Denote the resulting count by $r(A)$. Following Di Francesco \cite{DF98}, we use the monic Chebycheff polynomials $U_0(x)=1$, $U_1(x)=x$, $U_{r+1}(x)=xU_r(x)-U_{r-1}(x)$.
+
+\begin{introthm}
+For $H_N^+$ each even noncrossing partition $\pi$ of $2n$ points contributes
+\[
+ \varphi(\pi,N)=N^{|\pi|-n}
+ \prod_{A\in\widehat\pi}
+ \frac{U_{r(A)}(\sqrt N)}{U_{r(A)-1}(\sqrt N)}
+\]
+to the Gram determinant. The same product over a subfamily gives its principal minor whenever the subfamily contains every admissible pairing below each of its members in Dyck path order, after doubling.
+\end{introthm}
+
+For the hyperoctahedral part of the classification the answer takes a different form. In the group-theoretical case the word of a partition must be a relation among reflections. One can identify 2 letters in a relation, so arbitrary mergers of blocks are allowed. The factor of a partition with $b$ blocks is $\frac{N!}{(N-b)!}$. Throughout, such a quotient denotes the polynomial $N(N-1)\ldots(N-b+1)$, with value $1$ for $b=0$. The character laws in \cite{crossing} then describe exactly how often each linear factor occurs.
+
+\begin{samepage}
+\begin{introthm}
+Fix $k\ge1$ and a group-theoretical hyperoctahedral easy family $H_N^\Gamma$. Let $m_k(j)$ be the $k$th moment of its main character in dimension $j\ge1$, put $m_k(0)=0$, and let $m_k(\infty)$ be its stable value. With $x$ an indeterminate we have
+\[
+ \det G_{k x}=\prod_{j=0}^{k-1}(x-j)^{m_k(\infty)-m_k(j)}
+\]
+in every degree. For $H_N^{\diamond\infty}$ the contribution of a diagram is the number of proper edge colorings of its tree with $x$ colors, interpreted as a polynomial in $x$.
+\end{introthm}
+\end{samepage}
+
+The finite members $H_N^{\diamond s}$ of the chain of Raum and Weber \cite{RW} admit a recursion for the individual norms. Its matrix is indexed by the tree diagrams omitted at that stage. At a fixed number of steps beyond the first omission, 4 matching straight segments reduce the comparison to finitely many stages.
+
+\begin{introthm}
+Let $2\le s<\infty$ and $r=s+1$. The diagrams and factors of $H_N^{\diamond s}$ coincide with those of $H_N^{\diamond\infty}$ in degrees $k<4r$. At $k=4r$ we have
+\[
+ \det G_{4r,N}=\left(\frac{N-1}{N-2}\right)^{2r}
+       \prod_{\pi\in D_s(4r)}P_\pi(N),
+\]
+where $P_\pi$ is the proper edge-coloring polynomial of the tree. More generally, require different colors on 2 incident edges precisely when folding them gives a walk still in $D_s$. The product of these coloring polynomials over $D_s(k)$ gives its Gram determinant in all degrees $k\le\max(24,4r+4)$ and in each prescribed 4-turn block in any degree.
+\end{introthm}
+
+The square-commuting group $H_N^{\diamond 2}$ has its first correction in degree $12$, from the 3 rotations of $(abccba)^2$. The uniform bound $4s+8$ covers degree $16$. Exact calculation extends the coloring rule to degrees $18,20,22,24$.
+
+Raum and Weber \cite{RW} divide the orthogonal easy families into 13 non-hyperoctahedral cases, the group-theoretical hyperoctahedral families, and the diamond series (starting at $H_N^+$). Theorems C and D treat the last 2 branches. Theorem A accounts for 7 of the 13 cases in the first branch.
+
+\begin{samepage}
+\begin{introthm}
+The 6 remaining families
+\[
+ S_N',\quad B_N',\quad (S_N')^+,\quad (B_N')^+,\quad B_N^{\#+},\quad B_N^{\#*}
+\]
+have Gram determinants given in every degree by a product of individual diagram factors. The 4 primed families inherit the unprimed factors in even degree and have determinant $1$ in odd degree. For the 2 sharp families, $s$ singletons contribute $N^s$, and the paired points give respectively a 2-color arch factor and a permutation tableau factor in dimension $N-1$.
+\end{introthm}
+\end{samepage}
+
+For the 4 original liberations in Theorems A and B, restriction from classical colorings and matching eigenspaces gives ratios of ideal determinants. Each ratio reduces to a product over the arches of a single free diagram. Theorems C and D give the reflection factors, and Theorem E completes the non-hyperoctahedral list. Only the finite diamond stages $2\le s<\infty$ still require a recursion in general.
+
+The paper is organized as follows. Sections 1--4 construct the factors from colorings, tableaux and arches. Section 5 compares the polynomials in the free reflection determinant with those of the character law. Sections 6--7 treat reflection groups and tree walks, and Sections 8--10 establish the finite diamond formulas. Section 11 relates the factors under liberation.
+
+\section{Partition tensors and exact colorings}
+
+To integrate a product of entries of an orthogonal matrix one can average a tensor power of its action. The same construction works for compact orthogonal quantum groups in the sense of Woronowicz \cite{Wor87}. If $u=(u_{ij})$ is the fundamental representation, Haar averaging of $u^{\otimes k}$ gives the orthogonal projection onto $Fix(u^{\otimes k})$. In the easy case \cite{BS} the spanning vectors in $(\mathbb C^N)^{\otimes k}$ are given by
+\[
+ T_\pi=\sum_{i\in\{1\ldots N\}^k}\delta_\pi(i)\,
+              e_{i_1}\otimes\ldots\otimes e_{i_k},\qquad \pi\in D(k).
+\]
+Here $\delta_\pi(i)=1$ when the indices are constant on each block of $\pi$, and is zero otherwise. By Woronowicz's Tannaka--Krein duality \cite{Wor88}, the partition category determines the quantum group through these spaces in all degrees. Its operations are tensor product, composition with removal of closed loops, and reflection, and we use rotation to draw all points on one row.
+
+Write $P(k)$ for the lattice of all set partitions of $\{1\ldots k\}$, ordered by refinement. Thus $\pi\le\rho$ means that the blocks of $\rho$ are unions of blocks of $\pi$. The join $\pi\vee\nu$ imposes all the equalities imposed by either diagram. This gives
+\[
+ \langle T_\pi,T_\nu\rangle=N^{|\pi\vee\nu|},\qquad
+ G_{kN}=(N^{|\pi\vee\nu|})_{\pi,\nu\in D(k)} .
+\]
+Even when both diagrams are noncrossing, the join in this formula is taken in $P(k)$. For instance the join of $13|2|4$ and $1|24|3$ is $13|24$. The 2 blocks can carry independent indices in the scalar product.
+
+We use $G_E(x)$ for the same matrix on any finite family $E\subset P(k)$, with the dimension replaced by $x$. Empty products and empty determinants are $1$. In degree $0$ the family consists of the empty partition with weight $1$. For any $E$, the determinant is monic of degree $\sum_{\pi\in E}|\pi|$. Indeed,
+\[
+ |\pi\vee\nu|\le \frac{|\pi|+|\nu|}{2},
+\]
+with equality only for $\pi=\nu$. Thus only the diagonal term of the determinant has the stated degree. All rational product formulas below are identities before specialization. At an exceptional dimension we first cancel the denominators and then evaluate the resulting polynomial.
+
+For an index sequence $i$ let $\ker i$ be its partition into equal indices. Put $F_\rho=\sum_{\ker i=\rho}e_{i_1}\otimes\ldots\otimes e_{i_k}$. We then have
+\[
+ T_\pi=\sum_{\rho\ge\pi}F_\rho,\qquad
+ \langle F_\rho,F_\sigma\rangle=\delta_{\rho\sigma}\frac{N!}{(N-|\rho|)!},
+ \qquad \frac{x!}{(x-b)!}=\prod_{j=0}^{b-1}(x-j).
+\]
+In fact the blocks of $\rho$ must receive distinct indices, and the supports for distinct kernels are disjoint. This observation gives the first 3 factors of Theorem A.
+
+\begin{theorem}\label{coarse}
+Suppose $E\subset P(k)$ contains every coarsening of each of its members. Then
+\[
+ \det G_E(x)=\prod_{\pi\in E}\frac{x!}{(x-|\pi|)!}.
+\]
+In integer dimension $N\ge1$ the dimension of the span of its tensors is $\#\{\pi\in E:|\pi|\le N\}$.
+\end{theorem}
+\begin{proof}
+Order $E$ by a linear extension of refinement. The incidence matrix $Z_{\pi\rho}=1_{\pi\le\rho}$ on $E$ is upper triangular with diagonal $1$. All kernels occurring in $T_\pi$ belong to $E$, and hence
+\[
+ G_E(N)=Z\,diag\big(\frac{N!}{(N-|\rho|)!}\big)_{\rho\in E}\,Z^t.
+\]
+The nonzero diagonal entries are exactly those with $|\rho|\le N$. This proves both formulas at positive integers, which suffice for the polynomial identity.
+\end{proof}
+
+For $S_N$ all partitions are allowed. For the signed permutation group $H_N$ we take even partitions, meaning that every block has even size. For $H_N^*$ a block must have as many odd as even positions, and the total length is even. Each of these conditions is preserved by merging blocks. Theorem~\ref{coarse} recovers the falling factorial formula of \cite{BC}, a case of the incidence method of Lindstr\"om \cite{lind}.
+
+The same calculation explains why dimension enters the integration formula. When the partition tensors are independent, their matrix of columns $V$ gives the projection $V(V^*V)^{-1}V^*$ and $V^*V=G_{kN}$. In general the trace of the averaging projection still equals the dimension of the span. For the main character $\chi_N=\sum_i u_{ii}$ this gives
+\[
+ \int_G\chi_N^k=\dim Fix(u^{\otimes k}).
+\]
+In particular the exact colorings compute these moments even in dimensions where the Gram determinant vanishes.
+
+\section{Tableaux and orthogonal pairings}
+
+The spectral decompositions for $O_N$ and $O_N^*$ in \cite{BC} have one eigenvalue for each Young diagram. To turn these into products over pairings we must account for the multiplicity of each diagram. A pairing of $2n$ ordered points defines a permutation of $2n$ letters by interchanging the ends of every pair. A pairing joining odd positions to even positions defines a second, smaller permutation by recording the even partner of each odd point. The 2 insertion shapes serve different purposes.
+
+For a permutation $s$ write $sh(s)$ for its Robinson--Schensted shape, using row insertion of its one-line word $s(1),\ldots,s(l)$. To insert a letter into a row, replace the first entry larger than it and insert the displaced entry into the next row. If there is no larger entry, append the letter and stop. Starting with an empty tableau gives an insertion tableau. Recording the successive new boxes in a second tableau gives the recording tableau. The correspondence is a bijection between permutations and pairs of standard tableaux of the same shape. Write $f^\lambda$ for the number of standard tableaux of shape $\lambda$ and $\lambda^t$ for the transpose shape. We set
+\[
+ C_\lambda(x)=\prod_{(i,j)\in\lambda}(x+2j-i-1),\qquad
+ A_\lambda(x)=\prod_{(i,j)\in\lambda}(x+j-i),
+\]
+where the box in row $i$ and column $j$ has coordinates $(i,j)$, starting at $(1,1)$.
+
+\begin{theorem}\label{orth}
+For the orthogonal group $O_N$ let $s_\pi$ interchange the ends of each pair of $\pi\in P_2(2n)$. There is a Young diagram $\lambda(\pi)$ with $2\lambda(\pi)=sh(s_\pi)^t$, where $2\lambda$ doubles each row length. We have
+\[
+ \det G_{P_2(2n)}(x)=\prod_{\pi\in P_2(2n)}C_{\lambda(\pi)}(x),
+\]
+with exactly $f^{2\lambda}$ pairings assigned to each $\lambda$ of size $n$.
+\end{theorem}
+\begin{proof}
+Under Robinson--Schensted, passing to the inverse interchanges the 2 tableaux. For an involution the tableaux therefore coincide. Sch\"utzenberger's fixed-point theorem, in the form proved by Beissinger \cite{beiss}, says that the number of fixed points equals the number of columns of odd length. Hence transposing gives a bijection from our pairings onto the standard tableaux with all rows of even length. Those of shape $2\lambda$ are counted by $f^{2\lambda}$.
+
+By the orthogonal Gram spectrum of Collins and Matsumoto \cite{cm} and Zinn-Justin \cite{zj}, the eigenvalue indexed by $\lambda$ is $C_\lambda(x)$ on a space of dimension $f^{2\lambda}$. Multiplication over the tableaux of the preceding bijection gives exactly the determinant.
+\end{proof}
+
+For the half-liberated orthogonal group the partition family $P_2^*(2n)$ consists of pairings joining odd to even positions. On these pairings we use ordinary permutation insertion on $n$ letters.
+
+\begin{theorem}\label{halforth}
+For $\pi\in P_2^*(2n)$ let $\sigma_\pi(i)=j$ when $\pi$ pairs $2i-1$ with $2j$. Then the half-liberated orthogonal Gram determinant is
+\[
+ \det G_{P_2^*(2n)}(x)=\prod_{\pi\in P_2^*(2n)} A_{sh(\sigma_\pi)}(x),
+\]
+where a shape $\lambda$ occurs $(f^\lambda)^2$ times.
+\end{theorem}
+\begin{proof}
+Gluing $\pi$ to $\nu$ alternately sends an odd point to its even partner and then back to an odd point. The components are the cycles of $\sigma_\nu^{-1}\sigma_\pi$. Under the bijection with $S_n$, the Gram matrix is thus convolution by $\sum_{\sigma\in S_n}x^{\#\,{cycles}(\sigma)}\sigma$ in the regular representation.
+
+For completeness let $J_l=\sum_{i<l}(i\,l)$ be the Jucys--Murphy elements, including $J_1=0$. The convolution element is $\prod_{l=1}^n(x+J_l)$. Indeed, a new letter $l$ either makes a singleton cycle, giving $x$, or is inserted next to one of the $l-1$ old letters. On a standard-tableau basis $J_l$ acts by the column minus the row of the box occupied by $l$ \cite{zj}. Thus the product acts by $A_\lambda(x)$ on the irreducible of shape $\lambda$, which occurs $f^\lambda$ times in the regular representation. Robinson--Schensted gives exactly $(f^\lambda)^2$ permutations of that shape, proving the formula.
+\end{proof}
+
+On 4 points this distinction can be seen in the factors themselves. The 3 orthogonal pairings $12|34,13|24,14|23$ give the involutions with words $2143,3412,4321$. Their transposed shapes are $(2,2),(2,2),(4)$, so their contributions are
+\[
+ x(x-1),\qquad x(x-1),\qquad x(x+2).
+\]
+In the half-liberated case only $12|34$ and $14|23$ survive. They give the identity and the transposition in $S_2$, hence $x(x+1)$ and $x(x-1)$. Each assignment labels the corresponding spectrum. Principal submatrices need their own calculation.
+
+It remains to account for the fixed vector of a bistochastic matrix. The following reduction applies to the classical and free cases at once. Write $P_{12}(k)$ and $NC_{12}(k)$ for the partitions into singletons and pairs, with crossings respectively permitted or excluded.
+
+\begin{samepage}
+\begin{prop}\label{single}
+In either bistochastic family let $s(\pi)$ be the number of singletons and $\pi'$ the pairing left when these are deleted and the remaining positions relabeled in order. If $\psi(\rho,x)$ is a diagram factor for the corresponding orthogonal pairing determinant, then
+\[
+ \varphi(\pi,x)=x^{s(\pi)}\psi(\pi',x-1)
+\]
+is a diagram factor for the bistochastic determinant. In particular for $B_N$ one takes $\psi(\rho,x)=C_{\lambda(\rho)}(x)$.
+\end{prop}
+\end{samepage}
+\begin{proof}
+For $N\ge2$ write $e=\sum_i e_i$, so that $\|e\|^2=N$. At a singleton put $e$ and at a pair replace $\sum_i e_i\otimes e_i$ by
+\[
+ \sum_i e_i\otimes e_i-\frac1N e\otimes e .
+\]
+This is the pair tensor on $e^\perp$ in any orthonormal real basis of that space. Expanding the replacements splits some pairs into singletons. This preserves both families and gives a unitriangular basis change when ordered by number of singletons. After the change 2 distinct singleton sets give orthogonal tensor subspaces. For a fixed singleton set of size $s$ the Gram block is $N^s$ times the pairing Gram matrix in dimension $N-1$. The product of its factors distributes one $N^s$ to each remaining pairing. Multiplying over all singleton sets proves the identity at generic integers and then as a rational identity.
+\end{proof}
+
+For example, the singleton partition $1|2$ and the pair $12$ have Gram matrix with rows $(x^2,x)$ and $(x,x)$. The factors assigned by the reduction are $x^2$ and $x-1$. The shift by one is the loss of the direction $e$ at every paired position.
+
+\section{An orthogonal basis for colored pairings}
+
+The diagrams of $O_N^+$ are noncrossing pairings. Their Gram form is the Temperley--Lieb form, whose determinant and triangular orthogonal basis were computed by Di Francesco, Golinelli and Guitter \cite{DFGG} and Di Francesco \cite{DF98}. Cai \cite{Cai11} constructs the orthogonal vectors with Jones--Wenzl projections. Howat, Laugwitz and Ray \cite{hlr} study Gram determinants for diagrams with colored regions. Here the boundary carries a fixed word of colors. The one-color case applies to $O_N^+$, and 2 colors will distinguish the diagrams of $H_N^+$ inside those of $S_N^+$.
+
+Fix a word $u=u_1\ldots u_{2n}$. A pairing is admissible if it is noncrossing and the 2 ends of each arch have the same color. Denote the set of such pairings by $S_u$. Give loops of color $c$ the weight $q_c$. The colored Gram matrix is
+\[
+ G^u(\alpha,\beta)=\prod_{l}q_{c(l)},
+\]
+where $l$ ranges over the loops obtained by gluing the 2 pairings. All the strands of a loop have the same color. We first work over the rational function field in the $q_c$.
+
+Read the boundary from left to right, recording an up step when an arch opens and a down step when it closes. Each down step closes the last open arch. The resulting Dyck path determines the pairing. Write $\beta\preceq\alpha$ when the height of $\beta$ is at most that of $\alpha$ at every position. An ideal in $S_u$ contains every admissible pairing below any of its members. For an arch $A$, let $r(A)$ be the length of the initial run of its color along the chain consisting of $A$, its immediate parent, and successive parents. With the monic Chebycheff polynomials we put
+\[
+ U_0(x)=1,\quad U_1(x)=x,\quad U_{r+1}(x)=xU_r(x)-U_{r-1}(x),
+ \qquad v_r(x)=\frac{U_r(x)}{U_{r-1}(x)} .
+\]
+
+\begin{samepage}
+\begin{theorem}\label{colors}
+For each $\alpha\in S_u$ there is an orthogonal basis vector of the form
+\[
+ w_\alpha=\alpha+\sum_{\beta\prec\alpha}b_{\alpha\beta}\beta,\qquad
+ \langle w_\alpha,w_\alpha\rangle=L^u_\alpha
+        =\prod_{A\in\alpha}v_{r(A)}(q_{c(A)}).
+\]
+Consequently $\det G^u[I,I]=\prod_{\alpha\in I}L^u_\alpha$ for every ideal $I$ in the admissible path order.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Use rectangular diagrams whose boundary strands carry colors, with reflection as adjoint and with composition by stacking and evaluating closed loops. Write $1_j$ for $j$ adjacent identity strands. On strands of a single color with loop weight $q$, let $e_j$ connect the last 2 strands of $j+1$ by a cup and a cap. The Jones--Wenzl projection \cite{KL94,We87} is given by $f_0=1_0$, $f_1=1_1$ and
+\[
+ f_{j+1}=p-\frac{U_{j-1}(q)}{U_j(q)}\,p e_j p,\qquad p=f_j\otimes1_1 .
+\]
+It has identity coefficient one and all other terms have fewer through strands. It kills adjacent turnbacks, and $p f_{j+1}=f_{j+1}p=f_{j+1}$. Closing its last strand gives $v_{j+1}(q)f_j$. Indeed the closures of $p$ and $p e_j p$ are $qf_j$ and $f_j^2=f_j$ respectively, and $q-U_{j-1}/U_j=U_{j+1}/U_j$.
+
+For a word $w$ of open colors take $f_w$ to be the tensor product of these projections on its successive constant runs. Thus if $w$ ends in a run $c^r$, closing its last strand gives $v_r(q_c) f_{w^-}$, where $w^-$ drops that letter. Appending a strand of a new color leaves the old projections in place. Appending a strand of the last color uses the absorption identity above.
+
+For a prefix of $\alpha$, let $T_i$ have the first $i$ boundary points on top and the open word $w_i$ at the bottom, read from the oldest to the newest open point. Start with $T_0=1_0$. On an up step of color $c$ put $T_i=(T_{i-1}\otimes 1_c)f_{w_i}$. On a down step put
+\[
+ T_i=(T_{i-1}\otimes1_c)(1_{w_i}\otimes\cup_c).
+\]
+Here the cup joins the just-arrived strand to the last open strand. At each step $T_if_{w_i}=T_i$ by absorption, including on a down step where the shortened projection is absorbed by the old one.
+
+We claim that $(T_i^\beta)^*T_i^\alpha$ vanishes for unequal prefixes. For equal prefixes it is the product of the factors from the down steps so far, times $f_{w_i}$. This holds for the empty prefix. Once a product is zero, extending both diagrams keeps it zero. At an identical up step absorption gives the new projection, and at an identical down step the partial trace supplies $v_r(q_c)$. At the first disagreement, the path that closes forces the incoming color to equal the last open color. On the other path the turnback then meets the last 2 strands of a single Jones--Wenzl projection, which kills it. This proves the claim by induction. At $i=2n$ the open word is empty and $r$ at a closing step is precisely $r(A)$.
+
+Finally expand every projection. For the leading term use its identity diagram at every opening. This gives $\alpha$ with coefficient one. To see the effect of any other choice, count the strands leaving the first $j$ top points of a prefix diagram. Stacking can join 2 of these strands but cannot separate 2 points already joined. Up to the first nonidentity choice these counts follow the path of $\alpha$. At that choice there are fewer through strands, giving a strict decrease at that cut which every later stacking preserves. At later cuts the count is bounded by the number of available open strands of the prescribed path. All resulting diagrams are admissible, so all other terms lie strictly below $\alpha$. The triangular change of basis restricts to every ideal, giving the determinant assertion.
+\end{proof}
+
+In the one-color case $r(A)$ is the ordinary depth $d(A)$, counting $A$ itself. If $L_\alpha(x)=\prod_{A\in\alpha}v_{d(A)}(x)$, we have therefore obtained the following 2 entries of Theorem A.
+
+\begin{cor}\label{freeob}
+The diagram factors for $O_N^+$ and $B_N^+$ are respectively
+\[
+ \varphi(\pi,x)=L_\pi(x),\qquad
+ \varphi(\pi,x)=x^{s(\pi)}L_{\pi'}(x-1),
+\]
+where $s(\pi)$ and $\pi'$ in the second formula are the singleton count and the pairing on the remaining points.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{colors} to one color, then Proposition~\ref{single} to noncrossing partial pairings. Inserting singletons into a noncrossing pairing at any specified positions preserves its noncrossing property.
+\end{proof}
+
+For a rainbow of $n$ nested arches the factors telescope to $U_n(x)$. For $n$ adjacent arches they give $x^n$. In particular the ideal hypothesis in Theorem~\ref{colors} matters. A single rainbow has Gram determinant $x^n$ as a one-element family. Its weight inside the full family is $U_n(x)$.
+
+The familiar global exponents can also be recovered from the weights. If $E_{n,h}$ is the number of down steps from height $h$ over all Dyck paths of length $2n$, mark such a step. The path before it ends at $h$ and the path after it starts at $h-1$. Splitting each at its successive unmatched steps gives $2h+1$ Dyck excursions and $h$ compulsory pairs of steps. With $C=1+zC^2$ this gives
+\[
+ E_{n,h}=[z^{n-h}]C^{2h+1}
+        =\binom{2n}{n-h}-\binom{2n}{n-h-1}.
+\]
+This gives the meander determinant of Di Francesco \cite{DF98}, namely $\prod_{h=1}^n U_h(x)^{E_{n,h}-E_{n,h+1}}$. The arch weights specify which diagrams supplied the numerator and denominator at a given height.
+
+We can now treat the 2 sharp bistochastic families in Weber's classification \cite{We13}. In either family a diagram has an even number of singletons and its pairs join odd to even positions on the original boundary. For $B_N^{\#+}$ the pairs are noncrossing. For $B_N^{\#*}$ crossings are allowed. The singleton positions determine which pairing calculation to use.
+
+\begin{samepage}
+\begin{theorem}\label{sharps}
+Let $\pi$ be a sharp diagram with $s$ singletons and let $t_1<\ldots<t_{2m}$ be its paired positions. For $B_N^{\#*}$ list the surviving odd and even positions separately, in increasing order. Let $\sigma(i)=j$ when the $i$th odd position is paired with the $j$th even position. For $B_N^{\#+}$ give position $i$ of the reduced pairing $\pi'$ the color $u_i=t_i-i\pmod 2$. The respective diagram factors are
+\[
+ \varphi_{\#*}(\pi,x)=x^s A_{sh(\sigma)}(x-1),\qquad
+ \varphi_{\#+}(\pi,x)=x^s\prod_{A\in\pi'}
+      \frac{U_{r(A)}(x-1)}{U_{r(A)-1}(x-1)} .
+\]
+Here $r(A)$ counts the initial run of arches of the same color from $A$ towards the root of its nesting tree. Empty products have value one.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Replace each pair tensor by its projection onto the orthogonal complement of the all-ones vector as in Proposition~\ref{single}. Splitting any pair introduces 2 singletons and preserves the original positions of the other pairs. The expansion therefore stays in the sharp category and has diagonal one. Different singleton sets give orthogonal blocks. For each fixed set the block is $N^s$ times the pairing Gram matrix in dimension $N-1$ on the surviving positions.
+
+For $B_N^{\#*}$ these positions contain the same number of odds and evens, and every bijection between the 2 lists is admissible. Gluing 2 such diagrams counts the cycles of their relative permutation. Theorem~\ref{halforth} gives the first formula.
+
+For $B_N^{\#+}$ the ends $i,j$ of any arch in a noncrossing perfect pairing of the reduced boundary have opposite parity, since its interior is perfectly paired. Thus $t_i,t_j$ have opposite parity precisely when $t_i-i$ and $t_j-j$ have the same parity. The reduced diagrams are exactly the admissible noncrossing pairings of the word $u$. Both loop weights are $N-1$, so Theorem~\ref{colors} gives the second formula. Multiplying over singleton sets proves the identities at large integers and hence over $\mathbb Q(x)$.
+\end{proof}
+
+For instance, take the diagram on 6 points with singletons $2,5$ and pairs $16,34$. The surviving positions are $1,3,4,6$, with color word $0110$. The 2 nested arches have different colors, giving $x^2(x-1)^2$ in $B_N^{\#+}$. For $B_N^{\#*}$ the odd list is $1,3$ and the even list is $4,6$. The permutation is the transposition, giving $x^2(x-1)(x-2)$. In the free case there is just one diagram with these singletons. In the half-liberated case the crossing $14,36$ gives a second one.
+
+The 4 primed families $S_N', B_N', (S_N')^+, (B_N')^+$ have the same one-row partitions as their unprimed counterparts in every even degree, and no partitions in odd degree \cite{RW,We13}. Thus they inherit the corresponding factors of Theorem A in even degree and have determinant $1$ in odd degree. Together with Theorem~\ref{sharps} this gives the individual factors of all 13 non-hyperoctahedral families.
+
+\section{Free permutations and free reflections}
+
+There is a common way to draw the partitions for $S_N^+$ and $H_N^+$. Replace point $i$ by $2i-1,2i$. For a block $B=\{b_1<\ldots<b_s\}$ draw its outer arch $(2b_1-1,2b_s)$ and its gap arches $(2b_l,2b_{l+1}-1)$, $1\le l<s$. Doing this to a noncrossing partition $\pi$ gives a noncrossing pairing $\widehat\pi$, called its fattening. Joining the 2 points in each original place and reading off the resulting components recovers $\pi$. Every noncrossing pairing arises in this way. Indeed each arch has an odd and an even endpoint, and the components after joining the neighbors give disjoint block boundaries.
+
+\begin{lemma}\label{loops}
+For $\pi,\nu\in NC(k)$ the doubled diagrams satisfy
+\[
+ |\widehat\pi\vee\widehat\nu|=k-|\pi|-|\nu|+2|\pi\vee\nu|,
+\]
+where the join on each side is taken in the full partition lattice of its points.
+\end{lemma}
+\begin{proof}
+Place a vertex in each block of $\pi$ above a line, and a vertex in each block of $\nu$ below. For every position $i$ draw an edge from its upper block to its lower block through $i$. Noncrossing on each side gives a planar graph with $|\pi|+|\nu|$ vertices, $k$ edges and $|\pi\vee\nu|$ components. Thicken the vertices to disks and the edges to strips. Its boundary follows precisely the 2 fattened diagrams, so its boundary circles count the loops on the left. A connected planar surface with $b$ boundary components has Euler characteristic $2-b$. Summing over the graph components gives the formula. This is the cabling identity of Kodiyalam and Sunder \cite{ks} and Chen and Przytycki \cite{cp}.
+\end{proof}
+
+Order a family of noncrossing partitions by the Dyck paths of the fattenings. For the even family this means the induced order within that family. The path change of basis is available for both families once the appropriate colors have been specified.
+
+\begin{theorem}\label{freeperm}
+Write $q^2=x$. For $S_N^+$ the contribution of a noncrossing partition $\pi\in NC(k)$ is
+\[
+ \varphi_S(\pi,x)=q^{\,2|\pi|-k}\prod_{A\in\widehat\pi}v_{d(A)}(q),
+\]
+where $d(A)$ is the ordinary depth of the arch. The expression lies in $\mathbb Q(x)$, and its product over any ideal gives the corresponding principal Gram determinant.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{loops}, for any subfamily $I$ we have
+\[
+ \det G_I(q^2)=
+ q^{\,\sum_{\pi\in I}(2|\pi|-k)}\det G_{\widehat I}(q).
+\]
+Indeed each matrix entry for the fattenings acquires the factor $q^{k-|\pi|-|\nu|}$ relative to the original entry. For an ideal the one-color case of Theorem~\ref{colors} evaluates the latter determinant. Each $v_r$ is odd, since $U_r(-q)=(-1)^rU_r(q)$. The sign of the product of $k$ such terms cancels the sign of the prefactor, so the individual weight is a rational function of $q^2$.
+\end{proof}
+
+For the reflection case, color the 2 points at place $i$ by $ab$ when $i$ is odd and $ba$ when $i$ is even. This is the boundary word $abbaabba\ldots$ of the Fuss--Catalan diagrams of Bisch and Jones \cite{bj}, used in \cite{BC} to compute the full determinant. Related Gram forms for Fuss--Catalan cell modules with a prescribed through-word have been studied by Hussein \cite{hussein}. Here all points lie on one boundary and the color runs will specify a factor for each individual partition.
+
+\begin{lemma}\label{even}
+A noncrossing partition has even blocks exactly when all arches of its fattening have endpoints of the same color. In degree $2n$ this identifies $NC_e(2n)$ with the full set of admissible pairings on the colored $4n$ points.
+\end{lemma}
+\begin{proof}
+A gap arch is monochromatic precisely when the 2 successive block positions have opposite parities. The outer arch is monochromatic precisely when the first and last positions have opposite parities. Together these conditions imply that the block has even size. Conversely, when every block is even, the interval between consecutive positions of a block is a union of whole blocks and thus has even size. The parities alternate along the block, and its even size gives opposite parities at the 2 ends.
+\end{proof}
+
+Consequently one can keep the same doubled drawing for the 2 groups. Passing from $S_N^+$ to $H_N^+$ changes the depths used in the product.
+
+\begin{theorem}\label{freehyp}
+For $\pi\in NC_e(2n)$ let $r(A)$ be the consecutive depth of the color of $A$ in its chain of enclosing arches. Then the contribution for $H_N^+$ is
+\[
+ \varphi_H(\pi,x)=x^{|\pi|-n}\prod_{A\in\widehat\pi}v_{r(A)}(\sqrt x).
+\]
+It belongs to $\mathbb Q(x)$ and its product gives the Gram determinant on every ideal of $NC_e(2n)$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{even} to apply Theorem~\ref{colors} with both loop weights equal to $q$. Lemma~\ref{loops} supplies the same change of normalization as for $S_N^+$. There are $2n$ arches, so their product is even in $q$, and the normalization is $(q^2)^{|\pi|-n}$. This proves Theorem B. Together with the exact colorings, the 2 tableau formulas, the singleton reduction and Corollary~\ref{freeob}, it completes Theorem A.
+\end{proof}
+
+Consider the single block $1234$. Its outer arch is $a$, and its 3 gap arches have colors $b,a,b$. Thus the central gap has color depth $2$ and the other gaps have color depth $1$. The ordinary depths of all 3 gaps are $2$.
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.64cm,line width=.9pt]
+\foreach \p/\labels/\captext in {0/{1/8/2.5/1,2/3/.9/2,4/5/.9/2,6/7/.9/2}/{ordinary depths},
+                                 1/{1/8/2.5/1,2/3/.9/1,4/5/.9/2,6/7/.9/1}/{color depths}}{
+\begin{scope}[xshift=\p*7.7cm]
+\draw[gray!65,thin] (.7,0)--(8.3,0);
+\foreach \i/\j/\h/\r in \labels {
+ \draw (\i,0)..controls +(0,\h) and +(0,\h)..(\j,0);
+ \node[fill=white,inner sep=.8pt] at ({(\i+\j)/2},{.75*\h}) {\small $\r$};}
+\foreach \i/\c in {1/a,2/b,3/b,4/a,5/a,6/b,7/b,8/a}{
+ \fill (\i,0) circle (1.3pt);
+ \ifnum\p=1 \node[below] at (\i,0) {\small $\c$}; \else \node[below] at (\i,0) {\small $\i$}; \fi}
+\node at (4.5,-1) {\small\captext};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+The normalizing power of $q$ is $q^{-2}$ in both cases. The contribution of this block is therefore $(x-1)^3/x^2$ in $S_N^+$ and $x-1$ in $H_N^+$. In degree $6$ the single block contributes $(x-1)^2/x$, so a diagram weight need not be polynomial. The table gives all 12.
+
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{\qquad}ll@{}}
+\toprule
+$\pi$ & $\varphi_H$ & $\pi$ & $\varphi_H$ & $\pi$ & $\varphi_H$\\
+\midrule
+$12|34|56$ & $x^3$ & $12|36|45$ & $x^2(x-1)$ & $1456|23$ & $(x-1)^2$\\
+$12|3456$ & $x(x-1)$ & $14|23|56$ & $x^2(x-1)$ & $16|23|45$ & $x(x-1)^2$\\
+$1234|56$ & $x(x-1)$ & $1236|45$ & $(x-1)^2$ & $16|2345$ & $x(x-2)$\\
+$123456$ & $(x-1)^2/x$ & $1256|34$ & $x(x-2)$ & $16|25|34$ & $x(x-1)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Their product is $x^{12}(x-1)^{14}(x-2)^2$. In degree 8 the full product is
+\[
+ x^{55}(x-1)^{86}(x-2)^{20}(x^2-3x+1)^2.
+\]
+The last quadratic is $U_4(\sqrt x)$. For every $N\ge4$, all the ratios in both free partition formulas are positive, since $U_j(q)>0$ at $q\ge2$. The partition tensors are therefore independent in every degree at these dimensions.
+
+We can now recover the exponents in the global determinant of \cite{BC} directly from one marked arch. For $r\ge1$ put
+\[
+ g_{nr}=\binom{3n}{n-r}-\binom{3n}{n-r-1},\qquad
+ h_n=\sum_{\pi\in NC_e(2n)}(|\pi|-n),
+\]
+with a binomial coefficient equal to $0$ when its lower index is negative.
+
+\begin{prop}\label{marked}
+For either fixed color the number of arches of color depth $r$, counted over all fattened even noncrossing partitions on $2n$ original points, is $g_{nr}$. In particular
+\[
+ \det G_{NC_e(2n)}(x)=x^{h_n}\prod_{r=1}^n U_r(\sqrt x)^{2(g_{nr}-g_{n,r+1})},
+\]
+where the factor $2$ accounts for the 2 colors.
+\end{prop}
+\begin{proof}
+Let $T$ count the even noncrossing partitions by half their length, including the empty partition. A partition is a sequence of outer blocks together with their fillings. The series $J$ for one such block and its internal gaps therefore satisfies
+\[
+ J=\sum_{s\ge1}z^sT^{2s-1},\qquad T=(1-J)^{-1}.
+\]
+Putting $y=zT^2$ gives $J=\frac{y}{T(1-y)}$. Since $TJ=T-1$, we have $\frac{y}{1-y}=T-1$, hence $y=1-\frac1T=J$. In particular $T=1+zT^3$. For a block of size $2s$ there are $s$ odd-indexed gaps and $s-1$ even-indexed gaps. If a distinguished gap is left unfilled, the 2 block series are respectively
+\[
+ \sum_{s\ge1}s z^s T^{2s-2}=y,\qquad
+ \sum_{s\ge1}(s-1) z^s T^{2s-2}=y^2.
+\]
+
+Write $C_a,C_b$ for the series of partitions with a hole for a block and all its internal gaps, according to the color of its outer arch. An outermost block has color $a$ and leaves an arbitrary sequence on either side. A block directly inside a gap has the color of the gap arch. This agrees with the parent block's outer color precisely for an even-indexed gap, since successive elements of the parent block alternate in parity. Marking the position in the gap leaves 2 further sequences. We obtain
+\[
+ C_a=T^2+(C_ay^2+C_by)T^2,\qquad C_b=(C_by^2+C_ay)T^2,
+\]
+hence $C_a=T(2-T)/(3-2T)$ and $C_b=T(T-1)/(3-2T)$.
+
+A color run starts at an outermost outer arch or an odd-indexed gap arch. Thus the series of marks at depth one is $T^2J+C_byT$ for $a$, and $C_ayT$ for $b$. These coincide. To extend a marked run by one arch of the same color there are 2 cases. At a gap arch, distinguish one of the outer blocks inside it, replacing its filling $T$ by $TJT$. At an outer arch, distinguish one of the even-indexed gaps in its block, replacing $J$ by $y^2T$. Both ratios are $T-1$. Each mark at the new depth has exactly one parent, so the series for depth $r$ in either color is
+\[
+ \frac{T(T-1)^r(2-T)}{3-2T}.
+\]
+Finally $w=T-1$ satisfies $w=z(1+w)^3$. Substitution $z=w/(1+w)^3$ in the coefficient residue, including its derivative, gives
+\[
+ [z^n]\frac{T(T-1)^r(2-T)}{3-2T}
+     =[w^{n-r}](1-w)(1+w)^{3n}=g_{nr}.
+\]
+Collecting numerators and denominators in Theorem~\ref{freehyp} proves the determinant formula.
+\end{proof}
+
+\section{Orthogonal polynomials for free reflections}
+
+The original factorization question also asks about the relation with the law of the main character. For $O_N^+$ the polynomials $U_j$ have 2 roles. They are the traces of the Jones--Wenzl projections and the monic orthogonal polynomials of the semicircle law. For $H_N^+$ the failure of this interpretation was observed in \cite{BC} and can be seen already on 6 points. We give the precise obstruction, since it indicates which part of the one-color argument survives for even partitions.
+
+The limiting character law $\mu$ of $H_N^+$ has even moments $|NC_e(2n)|$ and odd moments zero \cite{BBCC,BBC}. With the series $T=1+zT^3$ used above, Lagrange inversion gives
+\[
+ \int y^{2n}\,d\mu(y)=[z^n]T(z)=\frac1{2n+1}\binom{3n}{n}.
+\]
+This is the symmetric free Bessel law at parameter $1$. Its orthogonal polynomials can be computed without using the Gram determinant.
+
+\begin{prop}\label{jacobi}
+The monic orthogonal polynomials $Q_j$ of $\mu$ satisfy $Q_0=1$, $Q_1=y$, and $Q_{j+1}=yQ_j-b_jQ_{j-1}$, with
+\[
+ b_j=
+ \begin{cases}
+ \displaystyle\frac{3(3j-1)(3j+2)}{4(2j-1)(2j+1)} & j\text{ even},\\[4pt]
+ \displaystyle\frac{3(3j-2)(3j+1)}{4(2j-1)(2j+1)} & j\text{ odd}.
+ \end{cases}
+\]
+This proves the parity formula conjectured in \cite{BC} from the first 8 coefficients.
+\end{prop}
+\begin{proof}
+Use the continued fraction of Tamm, as given by Gessel and Xin \cite{GX}. More explicitly, $T(z)$ is the ratio
+\[
+ \frac{{}_2F_1(2/3,4/3;3/2;27z/4)}
+      {{}_2F_1(2/3,1/3;1/2;27z/4)} .
+\]
+For the ratio with parameters $(a,b+1;c+1;dz)$ above and $(a,b;c;dz)$ below, Gauss's continued fraction has consecutive numerators $l_i z$ in the form $1/(1-l_1 z/(1-l_2 z/(\ldots)))$, where
+\[
+ l_{2h-1}=d\,\frac{(a+h-1)(c-b+h-1)}{(c+2h-2)(c+2h-1)},\qquad
+ l_{2h}=d\,\frac{(b+h)(c-a+h)}{(c+2h-1)(c+2h)} .
+\]
+Substitute $(a,b,c,d)=(2/3,1/3,1/2,27/4)$. Replacing $z$ by $z^2$ gives the moment series of the symmetric law $\mu$. Its Jacobi continued fraction has diagonal zero and recurrence coefficients $b_i=l_i$, as claimed.
+\end{proof}
+
+In particular $b_1=1$, $b_2=2$ and $b_3=3/2$. This gives
+\[
+ Q_2=y^2-1,\qquad Q_3=y(y^2-3),\qquad
+ Q_4=y^4-\frac92 y^2+\frac32 .
+\]
+The discrepancy between $U_3$ and $Q_3$ persists even if arbitrary finite products and quotients of the $Q_j$ are allowed.
+
+\begin{theorem}\label{obstruction}
+In $\mathbb Q(y)^\times$ the intersection of the subgroups generated by the $U_r(y)$ and by the $Q_j(y)$ is
+\[
+ \langle y,\ y^2-1,\ y^2-3\rangle .
+\]
+For $n\ge3$ the degree-$2n$ Gram determinant of $H_N^+$ cannot be written as a product of integer powers of the $Q_j(\sqrt x)$. For $n\ge4$ the same conclusion holds for products of the $Q_j(x)$.
+\end{theorem}
+\begin{proof}
+The first 3 $Q_j$ generate the displayed group. All its generators are products and quotients of the $U_r$, since $U_1=Q_1$, $U_2=Q_2$, and $U_5=(y^2-1)Q_3$. For the reverse inclusion let $z_j$ be the largest zero of $Q_j$. The recurrence coefficients are positive, so the zeros are real and strictly interlace. This follows also from the tridiagonal Jacobi matrices with positive off-diagonal entries. Thus $z_j$ strictly increases, and $Q_4(2)=-1/2$ gives $z_4>2$. A product whose largest index $j$ is at least 4 has an uncanceled zero or pole at $z_j>2$. All zeros of the $U_r$ lie in $(-2,2)$, proving the intersection formula.
+
+In Proposition~\ref{marked} all exponents of $U_r$ with $1\le r\le n$ are positive. Indeed, put $l=n-r$ and $B_l=\binom{3n}{l}$. Then $g_{nr}-g_{n,r+1}=B_l-2B_{l-1}+B_{l-2}>0$, since $B_{l-1}/B_l=l/(3n-l+1)<1/2$ for $0\le l\le n-1$. Thus for $n\ge3$ the factor $U_3(\sqrt x)$ makes the determinant vanish at $x=2$. In the variable $y=\sqrt x$ it is a product of Chebycheff factors, and all 3 generators of the intersection are nonzero at $y=\sqrt2$. For the last assertion the moment formula gives $\lim_{n\to\infty}(\int y^{2n}\,d\mu)^{1/(2n)}=3\sqrt3/2$ by Stirling's formula. Hence $\mu$ is supported on $[-3\sqrt3/2,3\sqrt3/2]$, which also contains all zeros of its orthogonal polynomials. But $(3+\sqrt5)/2>3\sqrt3/2$ is a root of $U_4(\sqrt x)$ and hence of every degree-$2n$ determinant with $n\ge4$.
+\end{proof}
+
+The dimension interpretation of the arch factors has a short form. For a word $w$ of open colors with constant runs $c_1^{t_1}\ldots c_s^{t_s}$, the full trace of $f_w$ is
+\[
+ d(w)=\prod_{i=1}^s U_{t_i}(q_{c_i}).
+\]
+This follows by closing one strand at a time in the proof of Theorem~\ref{colors}. A closing step $w\to w^-$ contributes $d(w)/d(w^-)$. Thus one can still use dimensions along a path. The path must record the open colors, since its height alone does not determine the next ratio.
+
+In the reflection case the open colors at even times have a representation-theoretic interpretation. For $N\ge4$, label the irreducible representations of $H_N^+$ by binary words $z$ as in \cite{BV}, with the empty word labeling the trivial representation. At a cut after $j$ original points, list the blocks meeting both sides of the cut by increasing first position, and form the binary word $z$ recording the parity of the number of points already read in each of these blocks.
+
+\begin{prop}\label{fusion}
+As the cut moves, the words $z$ trace a closed walk from the trivial representation in the fusion graph of the fundamental representation of $H_N^+$. If $w$ is the open color word after the $2j$th doubled point, then
+\[
+ d(w)=\dim r_z,\qquad q_a=q_b=\sqrt N,
+\]
+where $r_z$ is the irreducible representation indexed by the open blocks at the cut.
+\end{prop}
+\begin{proof}
+A point starts a new block, continues the last open block, or finishes it. The moves are to append $1$, toggle the last bit, or erase a final $1$ respectively. Closing is allowed only after an even number of positions in the block. The fusion rule \cite{BV} for tensoring with $r_1$ gives exactly these neighbors, with just the append move at the empty word.
+
+Write $z=z_1\ldots z_m$ and $t_i=z_1+\ldots+z_i$ modulo 2. For $m\ge1$ the open color word, with $a=0$ and $b=1$, is
+\[
+ w=0\,t_1t_1\,t_2t_2\ldots t_{m-1}t_{m-1}\,t_m .
+\]
+Indeed each open block contributes its outer arch and its current gap arch, with these pairs nested in block order. The first open block starts after a union of completed even blocks, hence starts in color $0$. Within a pair the color changes precisely when $z_i=1$. Between pairs it stays the same, since the next open block starts inside the preceding gap after a union of even blocks.
+
+In the dimension formula \cite{BV}, the word for $r_z$ is the concatenation of the factors $a' h^{z_i}a'$, where $h^2=1$ and $a'$ is the single Temperley--Lieb generator in that word notation. Its dimension is the product of $U_l(\sqrt N)$ over the lengths $l$ of the strings of $a'$ between successive separators $h$, including the 2 ends. A separator occurs precisely where the corresponding 2 colors of $w$ differ. The run lengths therefore agree, which proves the dimension identity. Both sides are $1$ at the empty word.
+\end{proof}
+
+For the block $1234$ the fusion walk is $\emptyset,1,0,1,\emptyset$. Its open color words at all doubled times are $\emptyset,a,ab,a,aa,a,ab,a,\emptyset$. Closing $aa$ contributes $(N-1)/\sqrt N$, and each of the 3 other closings contributes $\sqrt N$. The normalization $N^{-1}$ gives the weight $N-1$ found on the drawing.
+
+\section{Reflection groups and their character laws}
+
+Raum and Weber call a category hyperoctahedral when it contains the 4-block and excludes the double singleton \cite{RW}. In particular it contains $NC_e$. Its group-theoretical members are characterized by the pair positioner, whose one-row word is $aabaab$. For a partition $\pi$ write $w_\pi$ for the word obtained by labeling its blocks in order of first occurrence. Thus $1245|36$ has word $aabaab$. A merger of blocks identifies 2 letters everywhere in the word.
+
+By the reflection-group correspondence of Raum and Weber \cite{RW14,RW15}, a group-theoretical hyperoctahedral family is specified by a discrete group $\Gamma$ with distinguished generators $g_1,g_2,\ldots$ of order 2 and relations invariant under relabeling and identification of generators. The one-row category of $H_N^\Gamma$ consists of the partitions $\pi$ with $w_\pi=1$ in $\Gamma$. The condition $D\subset P_e$ singles out the subfamily with $H_N\subset H_N^\Gamma$. For example, at odd $s\ge3$ the mixing partition with word $(ab)^s$ in the series $H_N^{(s)}$ and $H_N^{[s]}$ has 2 odd blocks \cite{BCS}. The following argument applies to these cases as well.
+
+\begin{prop}\label{merging}
+For a hyperoctahedral category $D$, closure under arbitrary mergers of blocks is equivalent to being group-theoretical. Within this class, for every $k$ the diagram contribution of $\pi\in D(k)$ is $\frac{x!}{(x-|\pi|)!}$.
+\end{prop}
+\begin{proof}
+A relation is preserved by identification of 2 generators, giving closure under merging in a group-theoretical category. Conversely, $aabccb$ is an even noncrossing partition, and merging $a$ and $c$ gives $aabaab$. The characterization of Raum and Weber now applies. The determinant assertion follows from Theorem~\ref{coarse}.
+\end{proof}
+
+This criterion includes the signed permutation group (commuting reflections), its half-liberation (balanced blocks), and $H_N^{[\infty]}$ (free reflections). The last group and $H_N^+$ have different categories. For instance the word $aabaab$ reduces to the identity for free reflections, but its blocks cross.
+
+To relate the determinant to the character, denote by $a_{kb}$ the number of admissible partitions of $k$ with $b$ blocks and by $T_k(t)=\sum_b a_{kb}t^b$ their block-count polynomial. For $m\ge0$, let $R_k(m)$ be the $k$th moment of $g_1+\ldots+g_m$ in the group algebra with its canonical trace. We take an empty sum to be zero.
+
+\begin{samepage}
+\begin{theorem}\label{reflectlaw}
+Let $G_N=H_N^\Gamma$ and let $\chi_N=\sum_i u_{ii}$ be its main character. For $k\ge1$ the return counts and character moments satisfy
+\[
+ R_k(m)=\sum_b a_{kb}\frac{m!}{(m-b)!},\qquad
+ T_k(t)=e^{-t}\sum_{m\ge0}\frac{t^m}{m!}R_k(m),\qquad
+ m_k(N)=\int_{G_N}\chi_N^k=\sum_{b\le N}a_{kb}.
+\]
+The law of $\chi_N$ is that of $g_1+\ldots+g_{f_N}$, where $f_N$ counts the fixed points of an independent uniform permutation of $N$ letters. The limiting character law is that of $Y=g_1+\ldots+g_f$, with $f$ an independent Poisson variable of mean $1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For the first formula expand $(g_1+\ldots+g_m)^k$ and group the words by their equality partition $\pi$. Each partition with $b$ blocks gives $\frac{m!}{(m-b)!}$ injective choices of names. The trace is one precisely when the word is a relation, and otherwise it is zero. Averaging over a Poisson variable $M$ of mean $t$ gives the second formula because $E\left(\frac{M!}{(M-b)!}\right)=t^b$.
+
+The character law is the reflection character formula of \cite{crossing}. In the semidirect product model of Raum and Weber \cite{RW15} the diagonal coefficients are $g_i\otimes p_{ii}$, with $p_{ii}$ the indicator that a permutation fixes $i$. The Haar state uses the group trace and uniform measure on permutations. Conditional on the fixed set, the character is the sum of the corresponding generators. Relabeling shows that only the size $f_N$ matters. Counting ordered lists of distinct fixed points gives $E\left(\frac{f_N!}{(f_N-b)!}\right)=1$ for $b\le N$ and zero otherwise. The first formula therefore gives the third. The fixed-point count tends in distribution to Poisson of mean $1$, and its factorial moments stabilize in each degree. This yields the stated limiting mixture and convergence of all moments.
+\end{proof}
+
+The Poisson mean $t$ is useful because the whole polynomial $T_k(t)$ records the multiplicity of each falling factorial. The finite-dimensional moments record the same multiplicities by taking differences.
+
+\begin{cor}\label{rootmult}
+For every $k\ge1$ and integer $0\le j<k$, the multiplicity of $x-j$ in the group-theoretical determinant is
+\[
+ m_k(\infty)-m_k(j)=\sum_{b>j}a_{kb},
+\]
+where $m_k(0)=0$ and $m_k(\infty)=T_k(1)$. These linear factors, with the displayed multiplicities, account for the full determinant.
+\end{cor}
+\begin{proof}
+A falling factorial $\frac{x!}{(x-b)!}$ contains $x-j$ exactly once for $j<b$. Apply Proposition~\ref{merging} and Theorem~\ref{reflectlaw}, then multiply over all $j$. This proves the first assertion of Theorem C.
+\end{proof}
+
+For example, consider the reflection partners $H_N^{D_*'}$ and $H_N^{[\infty]}$ from \cite{crossing}, corresponding to $D_*=\{0,2,3,\ldots\}$ and $D=\{0\}$ respectively. In the model of \cite{crossing}, the reflections are indexed by integer heights $i$, and distinct reflections at $i,j$ commute when $|i-j|\in D$. In the first model neighboring reflections are free, and those at distance at least 2 commute. In the second all distinct reflections are free, so every relation in the second category belongs to the first. The word census of \cite{crossing} shows that the 2 categories coincide through length $29$ and that in length $30$ the first has exactly 10 additional equality patterns, each on 3 letters. Write $\Delta_{*,k}$ and $\Delta_{\infty,k}$ for the 2 Gram determinants. We obtain the polynomial identities
+\[
+ \Delta_{*,k}=\Delta_{\infty,k}\quad(k<30),\qquad
+ \Delta_{*,30}=\big[x(x-1)(x-2)\big]^{10}\Delta_{\infty,30}.
+\]
+Thus knowing the number of letters in the extra relations supplies the exact change in the determinant at the first differing degree.
+
+\section{Tree walks and their Gram determinants}
+
+There is a second way to make the Gram matrix triangular for reflection groups. The exact kernel of a coloring grouped positions carrying the same letter. A walk in the Cayley tree of free reflections can traverse different edges bearing the same letter. Grouping by the actual edge traversed gives a finer kernel, and its squared norm has a product formula at the vertices of a tree.
+
+Let $V(k)$ consist of the partitions of $k$ steps of a closed walk on a tree, obtained by putting 2 steps in the same block if they traverse the same unoriented edge. Root the traversed subtree at the starting vertex. The partition determines this tree $T_\pi$ together with the walk up to rooted isomorphism. The first use of an edge reaches a new vertex, and later traversals use its known endpoints. We use only the traversed subtree. The distinction between an edge and its color is essential in what follows.
+
+\begin{lemma}\label{treeparity}
+A partition belongs to $V(k)$ if and only if every block has even size and between 2 successive occurrences of any one letter every other letter occurs evenly many times.
+\end{lemma}
+\begin{proof}
+Between consecutive traversals of an edge, a tree walk stays on one side of it and returns to the same endpoint. Every edge in that segment is therefore traversed evenly often. Apply the same observation to the entire closed walk.
+
+Conversely, assuming the parity conditions, choose a pair of successive occurrences at minimum distance among all letters. If there is a position between them, its letter must occur at least twice there, contradicting minimality. Delete the consecutive equal letters thus found. An interval for another letter loses zero or 2 occurrences. Any newly joined intervals for the deleted letter had even counts separately, so both parity conditions persist. Induction gives a tree walk for the shortened word, starting with the empty walk.
+
+If the deleted letter has disappeared, attach a new leaf at the deletion point and make an excursion to it. Otherwise its edge $e$ already occurs in the shortened walk. Take the nearest occurrence of that letter before the deletion, or the nearest after it if there was none before. The intervening segment has even counts of every edge, by the original parity condition. In a tree such a segment has the same 2 endpoints, since any edge separating distinct endpoints must be crossed oddly. Hence $e$ is incident to the vertex at the deletion point. Inserting an excursion along $e$ restores the word.
+\end{proof}
+
+We use the notation of \cite{crossing} for the reflection groups in the classification of Raum and Weber \cite{RW}. In order of inclusion they are arranged as follows:
+\[
+ H_N^{[\infty]}\subset H_N^{\diamond\infty}\subset\ldots
+ \subset H_N^{\diamond 3}\subset H_N^{\diamond 2}\subset H_N^+ .
+\]
+For $s\ge2$ the category of $H_N^{\diamond s}$ is generated by the words $p_l=(a_1\ldots a_l a_l\ldots a_1)^2$ for $1\le l\le s$, with distinct letters $a_i$. The word $p_1$ alone generates $NC_e$, the category of $H_N^+$. All the $p_l$ together generate the category of $H_N^{\diamond\infty}$.
+
+\begin{prop}\label{treecat}
+The one-row partitions of $H_N^{\diamond\infty}$ are precisely the partitions in $V$.
+\end{prop}
+\begin{proof}
+Reversal reverses the walk, rotation changes its starting point, and concatenation glues the roots. To contract 2 adjacent steps, remove the excursion when the 2 steps traverse the same edge. If they use different edges, fold these 2 edges together, identifying the vertices at the ends of the 2-step path. The resulting connected graph loses one vertex and one edge and is still a tree. The 2 steps now form an excursion that can be removed. In either case discard unused edges. These operations together with the pair generate the category operations in one-row notation \cite{RW14}.
+
+The word $aaaa$ belongs to $V$, while the double singleton fails the parity test. The word $aabaab$ also fails it, since a single $b$ occurs between the second and third $a$. Hence $V$ belongs to the non-group-theoretical chain. Traversing a path of length $l$ to its end and back twice gives $p_l$, so $V$ contains all the generators of the category of $H_N^{\diamond\infty}$. The classification gives the reverse inclusion.
+\end{proof}
+
+For a vertex $v$ of $T_\pi$ let $c(v)$ be its number of children and let $o$ be the root. The proper edge-coloring polynomial is
+\[
+ P_\pi(x)=\frac{x!}{(x-c(o))!}\prod_{v\ne o}\frac{(x-1)!}{(x-1-c(v))!} .
+\]
+Indeed, the root chooses distinct colors for its outgoing edges. Every other vertex inherits one color from its parent and must choose distinct colors different from that one for its children.
+
+\begin{samepage}
+\begin{theorem}\label{tree}
+If $E\subset V(k)$ contains every coarsening of any of its members that belongs to $V(k)$, then
+\[
+ \det G_E(x)=\prod_{\pi\in E}P_\pi(x).
+\]
+In dimension $N\ge1$ the dimension of the span of these tensors is the number of $\pi\in E$ for which every vertex of $T_\pi$ has degree at most $N$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+In the Cayley graph of $\mathbb Z_2^{*N}$ color an edge by its generator. Each vertex is incident to precisely one edge of each color. A word $i$ gives a walk starting at the identity. When it closes, let $\kappa(i)$ be its partition by actual edges. We have $\kappa(i)\le\ker i$.
+
+For $\nu\in V(k)$ suppose $\nu\le\ker i$. Then $i$ gives a possibly improper coloring of $T_\nu$. Map its root to the identity and every child along the Cayley edge specified by its color. This defines a map on the tree, and the original walk maps to the Cayley walk of $i$. Hence the latter closes, and $\nu\le\kappa(i)$. Conversely closure and $\nu\le\kappa(i)$ imply $\nu\le\ker i$.
+
+A proper coloring of $T_\pi$ embeds it as a rooted subtree in the Cayley graph. Indeed the path between distinct vertices is read as a nonempty reduced word, since adjacent edges have different colors. Reading the walk of $\pi$ gives a word with edge kernel exactly $\pi$. Conversely each word with that kernel recovers the coloring. The number of such words is therefore $P_\pi(N)$.
+
+Let $F'_\pi$ be the sum of elementary tensors over the closed words with edge kernel $\pi$. The supports are disjoint, and the equivalence just proved gives
+\[
+  \|F'_\pi\|^2=P_\pi(N),\qquad
+  T_\nu=\sum_{\substack{\pi\in V(k)\\\pi\ge\nu}}F'_\pi .
+\]
+The sum stays in $E$ when $\nu\in E$. Its incidence matrix is unitriangular for refinement. Taking the Gram determinant proves the polynomial formula at every positive integer and hence identically. A proper $N$-coloring exists precisely when all degrees are at most $N$, by the same recursive count. This proves the dimension formula and completes Theorem C.
+\end{proof}
+
+As an example, $12|34|56$ is an excursion to each leaf of a 3-edge star. Its factor is $x(x-1)(x-2)$. The rainbow $16|25|34$ runs along a 3-edge path and back, and contributes $x(x-1)^2$. Both partitions contribute $\frac{x!}{(x-3)!}$ for $H_N^{[\infty]}$. Successive edges of the path must have different colors, while the first and last edges may have the same color. This is the additional choice counted by the tree formula.
+
+In degree $2n$ a tree walk uses at most $n$ edges and hence has maximum degree at most $n$. The star attains $n$. Thus in the full category $V$ the tensors are independent exactly for $N\ge n$. In the category $NC_e$ independence holds in every degree at $N=4$. The identical bound $N\ge n$ for group-theoretical reflection categories follows from the adjacent pairing and Theorem~\ref{coarse}, although the 2 orthogonal bases count different colorings.
+
+One can read the multiplicities of the roots of the tree determinant just as explicitly. This gives a way to see, from a Gram determinant, the difference between the 2 kinds of coloring used for reflection groups. Write $\Delta_k^V(x)=\det G_{V(k)}(x)$ and let $m_k^V(j)$ be the dimension of the fixed space in dimension $j$ for the category $V$. Put $m_k^V(\infty)=|V(k)|$.
+
+\begin{theorem}\label{treeorder}
+For even $k\ge2$ and an integer $j\ge1$ we have
+\[
+ {ord}_{x=j}\Delta_k^V(x)
+   =\sum_{\pi\in V(k)}\#\{v\in T_\pi:\deg(v)>j\}.
+\]
+This multiplicity equals $m_k^V(\infty)-m_k^V(j)$ for $k<4j+2$. At $k=4j+2$ it exceeds that difference by exactly $2j+1$.
+\end{theorem}
+\begin{proof}
+For a nonempty walk the edge-coloring polynomial can be written as
+\[
+ P_\pi(x)=x\prod_{v\in T_\pi}\frac{(x-1)!}{(x-\deg(v))!}.
+\]
+The root factor has this form because $\frac{x!}{(x-d)!}=x\frac{(x-1)!}{(x-d)!}$. Each vertex of degree greater than $j$ supplies one copy of $x-j$. By Theorem~\ref{tree}, $m_k^V(\infty)-m_k^V(j)$ counts the diagrams with at least one such vertex. Thus a difference requires 2 vertices of degree at least $j+1$.
+
+2 such vertices have at least $2j+1$ distinct incident edges, since at most one edge can belong to both. Every edge must be traversed at least twice, which gives $k\ge4j+2$. At equality the 2 vertices are adjacent, each has degree $j+1$, and all the remaining vertices are leaves. Each edge is traversed exactly twice. For such a tree the walk from its root visits the children of each vertex in some order, completing the excursion into each child before entering the next. Conversely this ordering and the root specify the walk. Since the partitions forget the names of the edges, we count these rooted ordered trees up to isomorphism.
+
+If the root is one of the 2 centers, its children are $j$ leaves and the other center. The latter can occupy any of $j+1$ positions. If the root is a leaf, its neighbor has $j-1$ leaf children and the other center, giving $j$ positions. In both cases the remaining children are indistinguishable leaves. Thus there are $2j+1$ diagrams with 2 offending vertices, each counted once more by the multiplicity than by the dimension drop.
+\end{proof}
+
+For $j=1$ the first discrepancy is in degree 6. The 3 rooted ordered versions of the path with 3 edges account for it. In degree 6 the tree and free even families still coincide, and the factor $(x-1)^{14}$ found above has multiplicity 3 more than the dimension drop $12-1=11$.
+
+\section{The finite diamond series}
+
+Write $D_s(k)$ for the one-row category of $H_N^{\diamond s}$ in degree $k$, and take $D_1(k)=NC_e(k)$. We first give a test for membership which uses only the vertices visited by a tree walk. If 2 distinct vertices $u,v$ occur in the cyclic order $u,v,u,v$, with other visits allowed between them, call their visits alternating. Put $h(\pi)$ equal to the largest distance between vertices with alternating visits, or zero when there is no such pair. We count the initial and final time as one position in this list.
+
+\begin{prop}\label{diamond-test}
+For $s\ge1$ a tree walk $\pi\in V(k)$ belongs to $D_s(k)$ precisely when $h(\pi)\le s$. In particular, with $r=s+1$, we have
+\[
+ D_s(k)=V(k)\quad(k<4r),\qquad
+ V(4r)-D_s(4r)=\{\text{rotations of }p_r\},
+\]
+where the set on the right has $r$ elements.
+\end{prop}
+\begin{proof}
+We compare $h$ with the $W$-depth of Raum and Weber \cite{RW}. A $W$ of depth $d$ has 4 disjoint successive legs. On each leg the same $d$ distinct letters occur oddly, with distinguished occurrences in forward, reverse, forward and reverse order. Gaps between the legs are allowed. An edge occurs oddly on a segment of a tree walk precisely when it belongs to the geodesic between the ends of that segment. Thus the $d$ distinguished edges lie on a common path. Let $u,v$ be the ends of their smallest containing path. Each leg goes from the $u$ side of the first edge to the $v$ side of the last, or vice versa. On the cyclic walk these 4 passages give at least 4 alternations between $u$ and $v$. Their distance is at least $d$.
+
+Conversely, from 4 alternating visits take 4 successive passages between $u$ and $v$. Shorten each passage to run from its last visit to its starting vertex to its first arrival at the other vertex. It starts and ends with the prescribed end edges of the geodesic. All its geodesic edges occur oddly, and they have occurrences in their geodesic order. These 4 segments are the legs of a $W$ of depth $d(u,v)$. Hence the 2 depths agree.
+
+By \cite{RW} a diagram in $D_s$ cannot contain a $W$ of greater depth. For the converse use the single-double leg reduction of \cite{RW}, shortening each run of equal letters to 1 or 2 according to parity. This deletes excursions while retaining each edge, so the cyclic vertex list becomes a subsequence and $h$ cannot increase. The reduced word belongs to $V$ and \cite{RW} places it in $D_s$ when $h\le s$. Undoing the reduction preserves membership.
+
+4 passages between vertices at distance $r$ require at least $4r$ steps. At equality the 4 passages exhaust the walk and each is a geodesic. This gives exactly the rotations of $p_r$. In the cyclic word the gaps between consecutive equal letters at the 2 turns occur every $r$ steps. Rotating by $r$ just reverses the names of the edges, and no smaller positive rotation preserves the turn positions.
+\end{proof}
+
+We give 2 ways to compute the correction when diagrams are omitted. The first gives orthogonal norms in every degree and is useful when only a few tree diagrams are missing. Use $E=D_s(k)$, $M=V(k)-E$, and let $\mu_E$ be the M\"obius function for refinement on $E$. Each retained partition $\pi$ gives a column $b_\pi$ indexed by $M$, with entries
+\[
+ b_{\pi\alpha}=\sum_{\substack{\pi\le\tau\le\alpha\\\tau\in E}}\mu_E(\pi,\tau).
+\]
+Only omitted coarsenings of $\pi$ can occur in this column.
+
+\begin{theorem}\label{diamond-rec}
+Start with the diagonal matrix $K=diag(P_\alpha(x))_{\alpha\in M}$. Visit the partitions $\pi\in E$ in any fixed order. The contribution at $\pi$ and the new value of $K$ are given by
+\[
+ \varphi_\pi=P_\pi(x)+b_\pi^t K b_\pi,\qquad
+ K_{new}=K-\frac{(K b_\pi)(K b_\pi)^t}{\varphi_\pi}.
+\]
+These are the squared norms of an orthogonal diagram basis over $\mathbb Q(x)$, and their product is $\det G_E(x)$.
+\end{theorem}
+\begin{proof}
+Write $F_\rho'$ for the orthogonal tree tensors from Theorem~\ref{tree}. Inverting the incidence matrix on $E$ gives a basis with determinant of change $1$, namely
+\[
+ U_\pi=\sum_{\pi\le\tau,\ \tau\in E}\mu_E(\pi,\tau)T_\tau
+       =F_\pi'+\sum_{\alpha\in M}b_{\pi\alpha}F_\alpha'.
+\]
+After processing the preceding vectors, let $R_\alpha$ be the orthogonal residual of $F_\alpha'$ and let $K$ be their Gram matrix. The tensor $F_\pi'$ is orthogonal to the preceding vectors and to every residual. Thus the residual of $U_\pi$ is $F_\pi'+\sum_\alpha b_{\pi\alpha}R_\alpha$, of squared norm $\varphi_\pi$. Its scalar products with the $R_\alpha$ form the column $K b_\pi$. Projecting it off the residuals gives the stated update. All divisions are valid in sufficiently large integer dimension, where the tensors are independent, and therefore over $\mathbb Q(x)$.
+\end{proof}
+
+There is also an order-independent formula. Let $\mu$ be the M\"obius function of $V(k)$, extended by zero to incomparable pairs and to reversed strict comparisons. The full tree Gram matrix is $Z\,diag(P_\rho)Z^t$ for the incidence matrix $Z$ of $V(k)$. Inverting and taking Jacobi's complementary minor gives
+\[
+ \frac{\det G_E(x)}{\prod_{\pi\in E}P_\pi(x)}=\det L,\qquad
+ L_{\alpha\beta}=P_\beta(x)\sum_{\rho\in V(k)}
+       \frac{\mu(\rho,\alpha)\mu(\rho,\beta)}{P_\rho(x)}
+       \quad(\alpha,\beta\in M).
+\]
+In particular 2 omitted diagrams can interact in this calculation only through a common tree refinement. Both formulas use a matrix of size $|M|$. Beyond the stable range the recursion can involve other partitions besides the diagram being evaluated.
+
+One can decide directly from a single diagram whether all its tree coarsenings remain at the same finite stage. Write $v_0,\ldots,v_{k-1}$ for its cyclic list of vertices. For $i<j<l<m$ with $i,l$ of the same parity and $j,m$ of the same parity, form
+\[
+ d_{ijlm}=\min\{d(v_a,v_b):a\in\{i,l\},\ b\in\{j,m\}\}.
+\]
+Denote the largest such integer by $\widehat h(\pi)$, using zero for an empty maximum.
+
+\begin{prop}\label{diamond-fold}
+For every tree walk $\pi$ we have
+\[
+ \widehat h(\pi)=\max_{\rho\in V(k),\ \rho\ge\pi}h(\rho).
+\]
+Thus $\widehat h(\pi)\le s$ is equivalent to all tree coarsenings of $\pi$ belonging to $D_s(k)$. Every such diagram contributes $P_\pi(x)$ in the recursion, in any order.
+\end{prop}
+\begin{proof}
+A tree coarsening sends $T_\pi$ onto $T_\rho$ by a graph map taking edges to edges. Indeed assign the root its image and follow the edge images along the unique path to each vertex. Equivalently, 2 visits to a source vertex have the same image, since the intervening closed subwalk cancels by successive backtracks. Distances can only decrease and the 2 parity classes are preserved up to interchange. 4 alternating visits to vertices at distance $d$ in the image therefore give 4 source times with $d_{ijlm}\ge d$.
+
+Conversely, fix 4 such times with $d_{ijlm}=d>0$. Map a vertex $v$ first to its distance from $\{v_i,v_l\}$. This takes adjacent vertices to consecutive integers because the 2 sources have the same parity. Fold the integer ray onto $[0,d]$ by keeping $0,\ldots,d$ and alternating $d-1,d$ thereafter. The vertices at $i,l$ map to zero. Those at $j,m$ have distances at least $d$ and of the same parity as $d$, so both map to $d$. The edge partition of the image walk is a coarsening with alternating visits at distance $d$. This proves the formula. Finally, if $\widehat h(\pi)\le s$, its column $b_\pi$ in Theorem~\ref{diamond-rec} is zero. In fact $U_\pi=F_\pi'$ is already orthogonal to the other $U$'s.
+\end{proof}
+
+In particular all diagrams of tree diameter at most $s$ keep their factors. This gives information about the determinant in every degree, even where we have many omitted diagrams.
+
+\begin{theorem}\label{diamond-top}
+For $s\ge2$ the diagram tensors of $H_N^{\diamond s}$ in degree $2n$, $n\ge1$, are independent precisely for $N\ge n$. For $n\ge2$ the root $x=n-1$ of their Gram determinant has multiplicity 2. More generally, for integers $j\ge1$ with $j>n-s$, the multiplicity at $x=j$ equals
+\[
+ \sum_{\pi\in V(2n)}\#\{v\in T_\pi:\deg(v)>j\},
+\]
+the multiplicity for the full tree family.
+\end{theorem}
+\begin{proof}
+A tree with at most $n$ edges and a vertex of degree $d$ has diameter at most $n-d+2$. A simple path uses at most 2 of the edges at that vertex. Hence every tree of diameter greater than $s$ has maximum degree at most $n-s+1$.
+
+Separate the basis vectors $U_\pi=F_\pi'$ of diameter at most $s$ from all other rows in the proof of Theorem~\ref{diamond-rec}. The resulting complementary block has the form $diag(P_\pi)+B\,diag(P_\alpha)B^t$, where all trees indexing either diagonal have diameter greater than $s$. Both diagonals are strictly positive at every real $x>n-s$ with $x>0$. Indeed $P_\rho(x)=x\prod_v\frac{(x-1)!}{(x-\deg(v))!}$, whose largest root is at most $n-s$ for these trees. The block therefore has positive determinant there. All factors vanishing at $j$ come from the separated rows, which contain every tree with a vertex of degree greater than $j$. This proves the multiplicity assertion.
+
+In particular a vertex of degree $n$ forces an $n$-edge star, traversed twice on every edge. For $n\ge2$ there are 2 cyclically labeled partitions of this kind, the pairing into adjacent pairs and its one-place rotation. Each contributes one simple zero at $x=n-1$. The adjacent pairing has factor $\frac{x!}{(x-n)!}$ in every degree $2n$, since its diameter is at most 2. This gives dependence at every positive integer $N<n$. For $N\ge n$ even the full tree family is independent, by Theorem~\ref{tree}.
+\end{proof}
+
+More explicitly, doubling each letter of an arbitrary partition of $n$ gives a walk on a star. All these rows, and their one-place rotations, are separated in the same basis. The 2 lists have only the one-block partition in common. Hence the polynomial
+\[
+ \frac1x\left(\prod_{\nu\in P(n)}\frac{x!}{(x-|\nu|)!}\right)^2
+\]
+divides the determinant for every $s\ge2$ and $n\ge1$.
+
+\begin{theorem}\label{diamond-first}
+Let $2\le s<\infty$ and $r=s+1$. In the first degree where $H_N^{\diamond s}$ differs from $H_N^{\diamond\infty}$ its determinant is
+\[
+ \det G_{D_s(4r)}(x)=
+ \left(\frac{x-1}{x-2}\right)^{2r}
+ \prod_{\pi\in D_s(4r)}P_\pi(x).
+\]
+In smaller degrees each diagram has its tree factor. At degree $4r$ only 3 retained diagrams for each rotation of $p_r$ require a change of factor.
+\end{theorem}
+\begin{proof}
+Fix an omitted diagram $\alpha=p_r$ and number its path edges from $1$ to $r$. In a tree refinement, each 4-block either stays intact or splits into 2 pairs. An edge traversed exactly twice separates its inside excursion from the rest of the walk. Its pair therefore crosses no block. Of the 3 ways to split a 4-block only the 2 planar splittings remain. Number its occurrences from one to 4. The splitting $(14)(23)$ forces all earlier edges on the path to split in the same way, since the 2 intervening excursions contain their occurrences. Likewise $(12)(34)$ forces all later edges to split that way. Conversely splitting an initial segment of length $i$ and a final segment of length $j$ in these respective ways gives a tree walk for any $i+j\le r$. Indeed it replaces each end segment by 2 copies attached to the common middle path. When $i+j=r$ the 2 attachment vertices coincide.
+
+The interval from this refinement to $\alpha$ is a product of chains of lengths $i$ and $j$ in steps. Its M\"obius entry is zero unless $i,j\le1$, when it is $(-1)^{i+j}$. For 2 distinct rotations there is no common tree refinement. To see this, reduce the positions modulo $2r$. The 4-blocks of each rotation pair residues by a reflection $t\to c-t$ with $c$ odd. Distinct rotations have distinct reflections. Their meet therefore consists of the antipodal pairs $t,t+2r$. These pairs cross, and an even refinement cannot split a pair.
+
+Put $t=P_\alpha(x)=x(x-1)^{r-1}$ and $b=x-2$. Splitting either end edge adds a second leaf at its neighbor and changes the tree factor from $t$ to $tb$. For $r\ge3$ the 2 neighbors are distinct, so splitting both ends gives $tb^2$. The matrix $L$ is diagonal by the preceding paragraph, and hence each of its $r$ diagonal entries is
+\[
+ t\left(\frac1t+\frac2{tb}+\frac1{tb^2}\right)
+   =\left(\frac{x-1}{x-2}\right)^2 .
+\]
+This gives the determinant.
+
+For the individual norms, the omitted diagrams are incomparable. Inverting the incidence matrix in 2 blocks, or applying the M\"obius recurrence between $\pi$ and $\alpha$, gives $b_{\pi\alpha}=-\mu(\pi,\alpha)$. Thus the 3 affected rows are the 2 single splits and the double split, with coefficients $1,1,-1$. Different rotations have disjoint triples. Visiting the 2 single splits in either chosen order and the double split last gives the respective squared norms
+\[
+ t(b+1),\qquad \frac{tb(b+2)}{b+1},\qquad
+ \frac{tb(b+1)^2}{b+2}
+\]
+by Theorem~\ref{diamond-rec}. Every other row keeps its tree norm.
+\end{proof}
+
+For instance, take $s=2$ and $\alpha=abccbaabccba$. The 3 rows associated to this omission have words
+\[
+ abccbaabddba,\qquad abccbddbccba,\qquad abccbddbeeba .
+\]
+Here $t=x(x-1)^2$ and $b=x-2$. In the basis $U_\pi$ their entire Gram block is
+\[
+ t\begin{pmatrix}
+ b+1&1&-1\\
+ 1&b+1&-1\\
+ -1&-1&b^2+1
+ \end{pmatrix}.
+\]
+The 2 other rotations give identical blocks. Of the $1\,744$ diagrams in degree $12$, the remaining $1\,735$ keep their tree factors. Multiplying the 9 corrected norms and the unchanged factors gives
+\[
+ \det G_{D_2(12)}(x)=
+ x^{1744}(x-1)^{3714}(x-2)^{1384}(x-3)^{348}(x-4)^{44}(x-5)^2.
+\]
+
+For $s=1$ the first omission occurs on 8 points. The end edges then share their neighbor. The double split gives the 4-edge star, of weight $t(x-2)(x-3)$. The diagonal correction for each of the 2 omitted rotations becomes $(x^2-3x+1)/((x-2)(x-3))$. This recovers the first quadratic factor of the free hyperoctahedral determinant.
+
+\section{Coloring rules on walks}
+
+Fix $2\le s<\infty$. Write the edge word of a nonempty walk as $w_0\ldots w_{k-1}$, with indices taken cyclically, and write $v_i$ for the vertex immediately before step $i$. A turn is a time $i$ at which $w_{i-1}=w_i$. Between consecutive turns the walk follows a geodesic. We begin by separating the positions of the turns.
+
+\begin{lemma}\label{turnsectors}
+There is a unitriangular change of the diagram tensors after which distinct sets of turns are orthogonal. Within the block for a set $A$, the tensor of $\pi$ is
+\[
+ S_\pi=\sum_{\substack{\rho\ge\pi,\ \rho\in V(k)\\ A(\rho)=A}}F'_\rho,
+\]
+where $A(\pi)=A$. The complementary minor formula for $L$ holds separately in each such block, with the refinement order restricted to that block.
+\end{lemma}
+\begin{proof}
+On elementary tensors let $Q_i$ impose equality of the colors at $i-1,i$. The 4-block acting on 2 adjacent strings gives this diagonal projection, including the cyclic boundary by rotation. Thus $Q_i$ preserves the span for $D_s$ and sends a diagram tensor to the tensor obtained by joining the 2 indicated blocks. Apply the product of $Q_i$ for $i\in A$ and $1-Q_i$ for $i\notin A$ to $T_\pi$. The first projections already fix $T_\pi$. Every nonconstant term in the expansion of the second product strictly coarsens $\pi$. Thus the change has diagonal one. For a proper coloring of the tree of $\rho$, successive edge colors agree exactly at a turn. Applying the product to the expansion in Theorem~\ref{tree} gives the formula. Its incidence matrix on the full turn block is again unitriangular, so Jacobi's formula applies there.
+\end{proof}
+
+A run can be lengthened by replacing one occurrence $a$ by $aaa$. In the corresponding turn block the 3 colors have to coincide. Repeating that coordinate gives an isometry on elementary tensors. Deleting 2 of the 3 positions gives the inverse on diagrams in the new block. The 4-block and the cap preserve membership in $D_s$ in the 2 directions. Thus the squared norms in a turn block also apply to any prescribed lengthenings of its runs.
+
+Consider a walk with 4 turns, and denote the successive turning vertices by $A,B,C,D$, starting at the first numbered turn. Write $u,v,w,z$ for the lengths of its 4 sides $AB,BC,CD,DA$ in that order. When $u+w=v+z$, put
+\[
+ L=\min(u,v,w,z),\qquad
+ i=\frac{d(A,C)-|u-v|}{2},\qquad
+ j=\frac{d(B,D)-|u-z|}{2},\qquad m=L-i-j .
+\]
+These numbers use only the 4 marked vertices on the given tree. Put $C(x)=(x-1)/(x-2)$.
+
+When $m>0$ the 2 opposite pairs of tips lie at the ends of the following tree. The walk visits the tips in the order $A,B,C,D$.
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),x=1.05cm,y=0.59cm]
+\coordinate (p) at (-1,0); \coordinate (q) at (1,0);
+\draw (-2.15,1) node[left] {$A$} -- (p) -- (-2.15,-1) node[left] {$C$};
+\draw (1.95,1) node[right] {$B$} -- (q) -- (1.95,-1) node[right] {$D$};
+\draw (p) -- node[above] {$m$} (q);
+\fill (p) circle (1.3pt) (q) circle (1.3pt);
+\end{tikzpicture}
+\]
+\begin{theorem}\label{quartet}
+In every degree the block of walks with 4 prescribed turns has an orthogonal basis whose squared norm at $\pi\in D_s(k)$ is given by
+\[
+ P_\pi(x)\begin{cases}
+ C(x) & u+w=v+z,\ L>s,\ m=s,\ i>0,\ j>0,\\
+ C(x) & u+w=v+z,\ L>s,\ m=s-1,\ j>0,\\
+ 1 & \text{otherwise.}
+ \end{cases}
+\]
+For balanced sides $u+w=v+z$ the correction to the whole block is $C(x)^{2\max(L-s,0)}$. For unbalanced sides and for walks with at most 3 turns every tree factor is retained.
+\end{theorem}
+\begin{proof}
+4 alternating passages across an edge require that all 4 geodesic sides contain it. For 4 marked vertices in a tree, consider the 2 paths $[A,C]$ and $[B,D]$. If they overlap along a segment of positive length, the 2 opposite side sums differ by twice its length. This follows by cutting at the ends of the overlap and adding the lengths of the 4 outside arms. In this case the 4 sides have no edge in common. If the paths are disjoint, or meet in one point, they are joined by a segment of length $m\ge0$, with 2 arms on each end. The 4 sides traverse that whole segment. Their lengths are the sums of $m$ and the 2 appropriate arm lengths. Subtraction gives the shorter arms $i,j$ and the 3 formulas above. Conversely the longer arms have lengths $i+|u-v|$ and $j+|u-z|$, with their assignment determined by the signs of $u-v$ and $u-z$. These data reconstruct the walk at its marked times. The greatest alternating distance is $m$, since its ends alternate and every edge between alternating vertices belongs to all 4 sides. The same edge count gives depth zero with fewer than 4 turns.
+
+For balanced sides the possible indices are $i,j\ge0$, $i+j\le L$, with $(L,0),(0,L)$ excluded. Indeed at $m=0$ a zero arm would put its turning vertex between the 2 adjacent sides without a reversal. A coarsening in this block maps each side isometrically onto the corresponding geodesic. It can only decrease $i,j$ by the distance formulas. Conversely folding the first edges of 2 positive arms at their common attachment decreases the shorter arm by one and increases $m$ by one. This realizes every smaller pair of indices. Hence $S_{ij}$ is the sum of the orthogonal atoms $F'_{ab}$ over the rectangle $a\le i,b\le j$.
+
+If $L\le s$ all rows are present and inversion gives the tree norms. Otherwise put $d=L-s>0$. The retained rows satisfy $i+j\ge d$. For $i+j\ge d+2$ the 2 successive backward differences of $S_{ij}$ give the single atom $F'_{ij}$, taking negative indices as zero. Only the 2 lines $i+j=d,d+1$ remain. Below either line $m\ge s-1\ge1$, so the 2 attachment vertices are distinct. With $t=P_{00}$, the tree formula there reads
+\[
+ P_{ij}=t f_i f_j,\qquad f_0=1,\qquad
+ f_a=(x-2)(x-1)^{a-1}\quad(a\ge1).
+\]
+Indeed the first split adds a third incident edge at an attachment vertex, and every further split extends one arm by an edge. In particular $\sum_{a=0}^i f_a=(x-1)^i$. Give orthogonal vectors $e_a$ squared norms $f_a$ and write $E_i=e_0+\ldots+e_i$. Up to the common factor $t$ in the scalar product, the boundary rows are $E_i\otimes E_j$.
+
+Visit these 2 lines by increasing $i$, taking the row on $i+j=d+1$ first at each $i$. In that upper row subtract $S_{i-1,j}$ when $i>0$. This leaves $e_i\otimes E_j$, orthogonal to the preceding rows. In a lower row subtract $S_{i,j+1}/(x-1)$. The resulting second tensor factor is orthogonal to every $E_b$ with $b\ge j+1$, which includes all preceding rows. The higher interior rows can be taken last, by increasing $i+j$, using the backward differences above. All changes have diagonal one. The 2 boundary norms are respectively
+\[
+ t f_i(x-1)^j,\qquad t(x-2)(x-1)^{i+j-1}.
+\]
+Their quotients by $P_{ij}$ give the stated rule. The upper line contributes $d+1$ copies of $C(x)$ and the lower line contributes $d-1$. The argument in large integer dimension gives the identities over $\mathbb Q(x)$.
+\end{proof}
+
+For example, take $s=2$ and 4 equal side lengths $5$. The turn block lies in degree $20$. Here $d=3$. The points $(1,2),(2,1)$ on the lower line and $(0,4),(1,3),(2,2),(3,1)$ on the upper line each contribute one $C(x)$. Every other retained walk with those turns contributes its ordinary tree norm.
+
+We next give a second rule, designed for the determinant itself. At a vertex $v$ order the incident edges by their first appearance in the walk. The elementary fold of 2 incident edges identifies those edges and their far endpoints. Call the pair allowed when the resulting walk still belongs to $D_s$. For an incident edge $f$ let $j_v(f)$ count the earlier incident edges making an allowed pair with $f$. Define
+\[
+ \Phi_\pi(x)=x\prod_{v\in T_\pi}
+      \prod_{\substack{f\ni v\\f\ne\text{first at }v}}
+      (x-j_v(f)).
+\]
+For the empty walk take $\Phi_\emptyset=1$. The following test computes each $j_v(f)$ on the original diagram.
+
+\begin{prop}\label{foldcolor}
+Let $e=vu$ and $f=vu'$ be distinct edges of an allowed walk. Their fold is forbidden precisely when there is a vertex $z$ at distance $s$ from $v$, in a third branch at $v$, such that the visits to $u$ and $u'$ lie in different cyclic gaps between visits to $z$. Moreover $\Phi_\pi(N)$ counts the edge colorings for which every allowed pair has distinct colors. In particular $\Phi_\pi$ is independent of the starting time and direction of the walk.
+\end{prop}
+\begin{proof}
+A fold only merges the 2 vertices $u,u'$, and distances cannot increase. A newly alternating pair at distance greater than $s$ must therefore consist of their common image and a vertex $z$. In the original walk each of $u,u'$ has all its visits in one $z$-gap, since both are at distance greater than $s$ from $z$. The quotient distance to $z$ is the smaller of these 2 distances, since a shortest path from the merged vertex leaves it just once. Alternation occurs exactly when the 2 gaps differ. If $d(v,z)<s$, both distances are at most $s$. If $d(v,z)>s$, all visits to $v$ lie in a single $z$-gap. Traversing $e$ or $f$ shows that both other gaps are then this same gap. Thus $d(v,z)=s$, and the distance in the quotient exceeds $s$ precisely when $z$ lies in a third branch. This proves both directions of the test.
+
+For a fixed $v$ connect 2 branches whenever the walk passes directly from one to the other at $v$. The branches already encountered at any time form a connected set for these connections. Indeed, the first use of a new branch at $v$ follows an earlier one, except at the initial departure from the root. A direct transition is an allowed pair, by the 4-block. For a witness $z$ in a branch $h$, branches other than $h$ joined by a direct transition have the same $z$-gap, since the 3 successive vertices in the transition avoid $z$.
+
+Now take 2 earlier branches allowed with $f$. If they were forbidden with one another, a witness would lie in a branch $h$. For $h\ne f$ the test gives the same gap as $f$ for both, a contradiction. For $h=f$ the earlier branches are connected by direct transitions through earlier branches, all avoiding $f$, and again their gaps agree. Thus the earlier allowed neighbors of $f$ are pairwise allowed. On first discovering a new edge its far vertex is new, so all earlier constraints come from its near vertex. Their colors are distinct and exactly $j_v(f)$ colors are excluded. The first edge has $N$ choices. Multiplication gives $\Phi_\pi(N)$, intrinsically the chromatic polynomial of the graph of allowed pairs on tree edges.
+\end{proof}
+
+The gap test gives a factor for each walk. We can now compare its product with the determinant, first in a block with prescribed turns and then across the first 2 exceptional degrees.
+
+\begin{theorem}\label{foldbands}
+For every finite $s\ge2$ the individual-walk factors $\Phi_\pi$ give the Gram determinant in all degrees $k\le4s+6$. In arbitrary degree they give the determinant of each block with at most 4 turns, and of its prescribed run lengthenings. In particular, with $r=s+1$, $k=4r+2$, we have
+\[
+ \frac{\det G_{D_s(k)}(x)}{\prod_{\pi\in D_s(k)}P_\pi(x)}
+ =\left[C(x)^{4r-4}\frac{x-1}{x-3}\right]^k .
+\]
+Here the assignment $\Phi_\pi$ concerns the product. The individual orthogonal norms of Theorem~\ref{quartet} can distribute the same factors differently.
+\end{theorem}
+\begin{proof}
+A forbidden fold preserves every turn and creates no new one. Indeed, if the 2 edges meet in a direct transition, imposing their equality there is an allowed 4-block operation. In a balanced 4-turn block only a row with $m=s$ can cross the cutoff by one fold. Such a fold consists precisely in folding the 2 arms at an end with positive shorter arm. At its trivalent vertex the allowed-pair graph becomes a path on 3 edges regarded as color variables. Replacing the complete graph on 3 variables by this path replaces a single $x-2$ by $x-1$. The ends are distinct since $s\ge2$. On the line $i+j=L-s>0$ the total number of positive arm ends is $2(L-s)$, as required by Theorem~\ref{quartet}. In every full block all pairs are allowed. A run lengthening preserves the tree and commutes with every elementary fold. This proves the assertion about turns. It also settles all degrees through $4r$, since the omissions in degree $4r$ each have 4 turns.
+
+In degree $k=4r+2$ there are 4 passages across a path of length $r$ and just 2 extra steps. An omitted word is obtained from $p_r$ by tripling a step or inserting a new leaf excursion into a gap. There are $r-1$ tripling types and $r$ leaf types up to rotation. Indeed, the positions of the path edges repeat up to reversal after $r$ steps, and the 2 positions of the end run give the same tripling. For either insertion the added pair of a new letter or the unique run of length at least 3 marks its position in the cyclic word. Each orbit has length $k$. There are therefore $k(2r-1)$ omissions. The turn positions locate a tripling uniquely, and deleting the extra 2 coordinates reduces its block to 4 equal sides $r$. Inserting a leaf at a turn gives 4 sides with lengths $r+1,r+1,r,r$ in cyclic order. Both kinds give $C(x)^2$ per omission by the 4-turn result.
+
+At an interior position the new leaf splits one side into 2 sides of lengths $a+1,r-a+1$, where $1\le a\le r-1$. If both lengths are less than $r$ they pinpoint the inserted leaf. Otherwise there are 5 gaps $2,r,r,r,r$ in cyclic order. Either turn bounding the unique short gap can come from the new leaf. These 2 choices give 2 distinct omitted words. There are exactly $k$ such paired turn blocks, and altogether $k(2r-3)$ blocks with one omission.
+
+For an interior insertion, the new pair stays a pendant excursion in every tree refinement. Removing it identifies the refinements of the omitted word with refinements of $p_r$ with the leaf restored at the marked time. In the interval below the omitted word, any intermediate walk between 2 walks of the same turn set also has that turn set, since a coarsening can only add turns. Thus the nonzero M\"obius entries are given by the 2 end splits in the proof of Theorem~\ref{diamond-first}. They are $1,-1,-1,1$ for no split, either single split, and both splits. These 4 walks have the prescribed turns. For an insertion strictly away from both end neighbors the 2 splits introduce third edges at distinct vertices, neither incident to the new leaf. With $t$ the omitted tree weight and $b=x-2$, their weights are $t,tb,tb,tb^2$. The scalar complementary minor is $C(x)^2$. The 2 single splits each have one forbidden pair at a trivalent vertex, so the fold rule gives the same correction.
+
+In a paired block the inserted leaf is at the neighbor of one end, called the near end. At this neighbor there are 3 excursions to near leaves. The 2 turns bounding the short gap use distinct leaves. The third excursion repeats the first or the second, giving the 2 omissions of equal weight $t$. Splitting their repeated near leaf gives the same 3 distinct leaves in both cases. Splitting at the far end leaves the near choice visible. Thus the far-only splits are distinct, the near-only split is common, and the double split is common. Their weights are $tb,tb,tc,tbc$, respectively, with $c=x-3$. Indeed the near split adds a fourth edge at its vertex. The complementary minor, in the order of the 2 omissions, is
+\[
+ \frac{x-1}{x-3}\begin{pmatrix}1&1/(x-2)\\1/(x-2)&1\end{pmatrix}.
+\]
+Its determinant is $C(x)^2(x-1)/(x-3)$. For the fold rule each far-only split gives one forbidden pair at a trivalent vertex, hence a factor $C(x)$. The common near-only split gives 2 forbidden pairs sharing one of its 3 leaves. Its allowed-pair graph at this vertex consists of a triangle with a pendant vertex. Its coloring count divided by that for 4 mutually distinct colors is $(x-1)/(x-3)$. These exhaust the forbidden folds, since a retained walk admitting such a fold covers its omitted image in the refinement order and hence has M\"obius entry $-1$. Multiplying over the singleton and paired blocks gives the asserted formula and completes the proof.
+\end{proof}
+
+The same reduction also gives explicit orthogonal norms in the paired block. To fix an order, read the 2 nearby turns in their order across the short gap. Call the far-only splits $F_1,F_2$ according to which near leaf the third excursion repeats. Call the near-only split $F_0$ and the double split $D$. With $t,b,c$ as in the proof, their squared norms, assigned in the order $D,F_1,F_2,F_0$, are
+\[
+ t(x-1)^2,\qquad tb,\qquad \frac{t(x-1)c}{b},\qquad tb .
+\]
+Indeed, after incidence inversion the 4 affected rows use 6 orthogonal atoms. These are arranged in a rectangle, with near choices of weights $1,1,c$ and far choices of weights $1,b$, multiplied by $t$. The 2 omissions are the cells of weights $t,t$ in the first far column. Each far-only row is the indicator of its near choice, and the near-only row is the indicator of the first far column. The double-split row is the last cell minus the 2 omitted cells, by the M\"obius coefficients. Adding the 3 other rows to it gives the constant on the rectangle. Take this constant first, center the first 2 near indicators successively, and center the far indicator. The 2 coordinates have product weights, giving the 4 displayed norms. All other rows are the individual tree atoms. For a singleton omission with an interior leaf the 3 norms come from the same 3-row calculation as in Theorem~\ref{diamond-first}, using its own value of $t$. Together with Theorem~\ref{quartet} this gives orthogonal norms through the second exceptional degree as well.
+
+\section{Increasing the finite stage}
+
+At a fixed number of steps beyond the first omission, a long portion of a geodesic can be shortened without changing the determinant correction. We first identify the terms that occur in the complementary matrix $L$.
+
+\begin{samepage}
+\begin{prop}\label{fiber}
+For tree walks $\pi\le\rho$, let $T_e$ be the subgraph of $T_\pi$ formed by the edges mapping to an edge $e$ of $T_\rho$, including their endpoints. The entry $\mu(\pi,\rho)$ is zero unless every $T_e$ is connected. When they are all connected it is
+\[
+ (-1)^{|\pi|-|\rho|}\prod_e\prod_{v\in T_e}(\deg_{T_e}(v)-1)! .
+\]
+The same entries apply in a block of prescribed turns whenever both walks have those turns.
+\end{prop}
+\end{samepage}
+\begin{proof}
+On the edges of $T_\pi$ take any subset of the incident pairs that have the same image in $T_\rho$, and identify the edges of each chosen pair. Each identification is still a fold after earlier identifications, unless its 2 edges have already been merged. Its quotient is a tree and its edge partition is the equivalence relation generated by the chosen pairs. Give the subset the sign $(-1)$ to the power of its size. The sum of the signs for quotients refining $\tau$, where $\pi\le\tau\le\rho$, is one for $\tau=\pi$ and zero otherwise. Indeed a nontrivial map of trees onto a coarsening must identify an incident pair, since a locally injective map preserves geodesics. Summing the signs by quotient therefore gives the M\"obius function.
+
+To obtain precisely $\rho$ one must connect each fiber by the selected pairs. Hence disconnected fibers give zero. In a connected fiber the signed sum of the connected spanning subgraphs of its line graph is the coefficient of $x$ in its chromatic polynomial, by inclusion-exclusion on the edges. This polynomial is $x\prod_v\frac{(x-1)!}{(x-\deg_{T_e}(v))!}$ by the tree coloring formula. Multiplication gives the assertion. Finally a coarsening can only add turns, so an interval with equal turns at its 2 ends lies in that turn block.
+\end{proof}
+
+Within a turn block join 2 omitted columns when they have a common nonzero M\"obius entry in some row. The components of this graph give diagonal blocks of $L$. A forbidden fold from a retained row has coefficient $-1$ in the column of its omitted image, since it is a cover. Thus every retained row with a forbidden fold contributes its whole ratio $\Phi_\pi/P_\pi$ to a unique component, and every other ratio is one. We compare these ratios with the determinant of their component. Equality for all components implies the coloring formula.
+
+A straight segment is a sequence of consecutive steps with no turn between them. Consecutive segments below are read in either direction, specified once for each segment. For 4 disjoint straight segments of the same length, call the 4 positions at the same offset a column of positions. Say that a set of consecutive columns agrees when each of its columns carries one edge label on all 4 segments, and call such a column exact if those are its only 4 occurrences. These definitions concern a single diagram and its time indices.
+
+\begin{samepage}
+\begin{lemma}\label{shorten}
+Suppose all omitted walks of a component have 4 straight segments, at prescribed positions, with 4 consecutive exact agreeing columns $a,b,c,d$ in the indicated order, read in alternately opposite directions around the walk. Delete column $b$. If the omitted walks thereby correspond bijectively to a component at the smaller stage and degree, the 2 component corrections and their proposed coloring products agree respectively.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+In a nonzero refinement of an omitted walk the fibers over $a,b$ meet at just one vertex. Indeed they are connected subtrees of a tree with disjoint edge sets and a direct transition from $a$ to $b$ requires a common vertex. The same holds for $b,c$ and $c,d$. Thus all traversals over $b$ have the same 2 endpoints and give one edge, and likewise for $c$. Their common vertex has degree 2. All occurrences of the 2 edges there are direct transitions between them, and direct transitions connect the incident edges at every vertex of a closed tree walk. Consequently deletion replaces these 2 successive edges by one. Conversely in a nonzero refinement of the shortened word, $c$ is one edge by its transitions with $a,d$. Subdividing this edge restores the 4 deleted positions, with prescribed orientations. These operations preserve the connected fibers and the factorials of Proposition~\ref{fiber}. They give inverse bijections of the nonzero column supports and preserve common rows.
+
+Every tree weight upstairs is $x-1$ times its weight downstairs, since the subdivision adds one vertex of degree 2. The quotients of weights in $L$ are unchanged. For rows in the supports, membership in the omitted set is preserved by the component bijection: an omitted row occurring in a column belongs to the same component, by its own diagonal M\"obius entry. All forbidden folds of a retained row are read from its one-edge coarsenings among those columns. Subdivision preserves their pairs at the corresponding stars. At the extra vertex the 2 edges form a direct transition and their fold is allowed. Hence subdivision multiplies the coloring polynomial by $x-1$ as well, by Proposition~\ref{foldcolor}. This proves the 2 comparisons. The proof also shows that a bijection of whole omitted lists with these 4 columns induces a bijection of their components.
+\end{proof}
+
+Write $r=s+1$ and fix $t\ge0$, with $k=4r+2t$. Every omitted diagram is obtained from a rotation of $p_r$ by inserting $t$ backtracks. Indeed, take 4 alternating passages between vertices at distance $r$, shortening the path between a more distant pair if necessary. Reduce each of the 4 intervening walks to its geodesic by deleting immediate backtracks. Conversely insertion preserves the 4 visits and the distance. At each insertion one may use any incident edge or a fresh leaf. In particular this procedure enumerates all omissions, regardless of the total size of $V(k)$.
+
+\begin{samepage}
+\begin{theorem}\label{boundedexcess}
+At degree $4r+2t$, with $t$ fixed, it suffices to check the component coloring formula at the finite list of stages
+\[
+ 3\le r\le(t+1)(4t+8).
+\]
+Every component at a larger $r$ has the same determinant correction and the same coloring correction as a component at $r-1$. Here the stage of the quantum group is $s=r-1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Choose an omitted walk in the component and the 4 traversals of a path of length $r$ just described. Between successive surviving steps there are excursions of total length $2t$, at at most $t$ attachment positions. Their attachment vertices cut the path into at most $t+1$ intervals. One interval has length at least $4t+9$. Its 4 traversals give disjoint straight segments of that length, with corresponding columns agreeing and with alternate segments read backwards. Fix their time positions. Every member of the turn block is straight on these segments.
+
+We record why agreement can be recognized in another omitted walk in this block. Trim $t$ positions from each end of the 4 segments and call the remaining segments $J$. In any reduction of this walk to 4 traversals of a path of length $r$, every position of $J$ survives. At each of the $t$ deletions a backtrack can remove at most one step from a straight segment, at one end. Thus the 4 copies of $J$ are uninterrupted portions of the reduced path. If they agree on 2 consecutive columns anywhere in $J$, the 2 distinct edges fix their orientation on the path, and the agreement extends over all of $J$.
+
+Trim another $t+1$ positions at each end of $J$ and call the result $J_0$. Under the same agreement hypothesis, every column of $J_0$ is exact. Its 4 occurrences already account for all occurrences on the reduced path. An additional occurrence would belong to a deleted excursion anchored at a path vertex within distance $t$ of that edge. Every occurrence of such a vertex on the 4 traversals lies strictly inside one of the uninterrupted segments $J$, by the margin $t+1$. There is no insertion at such a position. In particular the originally chosen walk agrees exactly throughout $J_0$, whose length is at least 7.
+
+We next show that this agreement persists along a component. Let an omitted column with exact agreement on $J_0$ and a second omitted column share a nonzero refinement in the turn block. All interior columns of $J_0$ persist as single edges in the refinement, by the connected-fiber argument of Lemma~\ref{shorten} applied to each triple of neighbors. At any vertex between 2 such edges, all their occurrences pass directly between them, so the vertex has degree 2. Choose 2 consecutive interior edges with an interior neighbor on either side. Each is incident only to edges with which it has a direct transition. It must remain a singleton fiber in the map to the second omitted column: a larger connected fiber would identify a direct transition and create a turn. Thus the second omitted walk agrees on these 2 columns. The preceding argument extends the agreement exactly over $J_0$. This also works when $J_0$ has length 6.
+
+Delete one middle column of $J_0$ next to another interior column, so the remaining 4 segments are one step shorter. Every omitted walk of the component stays omitted at $(r-1,t)$. In its reduction the deleted edge belongs to the path, and contracting it leaves 4 passages over a path of length $r-1$. Start the reverse argument in the shorter turn block. The 2 margins are unchanged and $J_0$ now has length at least 6. Consequently every omitted column connected to the shortened image has exact agreement there. Subdividing its marked edge increases the reduced path length by one, yielding an omission at $(r,t)$ with the original turns.
+
+Finally the support bijections in Lemma~\ref{shorten} preserve intersections in both directions. Hence a chain of neighboring omitted columns downstairs lifts to a chain upstairs, and conversely. This proves that the image is the entire smaller component and gives the 2 asserted equalities. Induction on $r$ proves the finite reduction.
+\end{proof}
+
+The third exceptional degree has 2 extra backtracks. The finite reduction now lets us test the coloring rule at every stage.
+
+\begin{samepage}
+\begin{theorem}\label{thirdband}
+For every finite $s\ge2$ the coloring product gives the full Gram determinant through degree $4s+8$. For $s=2,3$ it gives the full determinant through degree $24$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorems~\ref{foldbands} and~\ref{boundedexcess} it suffices for the uniform bound to check $t=2$, $3\le r\le48$. The script \texttt{diamond\_bands.py} inserts 2 backtracks into $p_r$, retains one representative per rotation class, then collects all rotations with the prescribed turns. Whenever the whole block shares 4 exact agreeing columns as in Lemma~\ref{shorten}, it tests whether deletion gives the entire shorter list bijectively up to a common rotation. This transfers $289\,578$ blocks.
+
+For each remaining block, lift each step of an omitted walk to an incident edge with the given image or to a new edge. Retain closed lifts with equal consecutive edges at every prescribed turn. These are all refinements in the block, since a turn in a lift persists in its image. The script \texttt{turn\_components.py} computes the M\"obius entries by recurrence and forms $L$ on the components of their supports. Independently, the one-edge refinements give the forbidden pairs. The products agree over $\mathbb Q(x)$ on every component of all $683$ remaining blocks. The calculations below give the additional degrees for $s=2,3$.
+\end{proof}
+
+Write the correction $\det G_{D_s(k)}(x)/\prod_{\pi\in D_s(k)}P_\pi(x)$ as $\prod_{j\ge1}(x-j)^{a_j}$. The table lists the exponents in order, omitting trailing zeros. 
+\begin{center}
+\small
+$\begin{array}{cc|r|r|l}
+s&k&|D_s(k)|&|V(k)-D_s(k)|&a_1,a_2,\ldots\\ \hline
+2&10&303&0&0\\
+2&12&1\,744&3&6,-6\\
+2&14&10\,657&70&126,-112,-14\\
+2&16&68\,279&1\,052&1\,704,-1\,352,-328,-24\\
+2&18&454\,892&13\,071&19\,110,-13\,632,-4\,758,-684,-36\\
+2&20&3\,133\,613&146\,740&194\,450,-125\,840,-55\,640,-11\,690,-1\,230,-50\\
+\end{array}$
+\end{center}
+
+Through degree $20$ we record turns and occurrences of $abba$, allowing $a=b$. Bending 4 strings of $p_2$ to the top gives the diagonal test for $abba$, where the inner steps retrace one edge and the outer steps retrace another, possibly the same one. Lemma~\ref{turnsectors} gives orthogonal blocks for these tests. In each block M\"obius inversion on refinements of omitted diagrams gives $L$, and their one-edge splits returning to $D_s$ give the forbidden pairs. Comparison over $\mathbb Q(x)$ gives the entries through degree $20$ at $s=2$.
+
+In the higher degrees the same correction has the following exponents at stages $2,3$. Long lists continue on the next line.
+\begin{center}
+\small
+$\begin{array}{cc|r|r|l}
+s&k&|D_s(k)|&|V(k)-D_s(k)|&a_1,a_2,\ldots\\ \hline
+2&22&22\,233\,247&1\,552\,452&1\,872\,662,-1\,110\,604,-578\,556,-156\,794,\\
+&&&&-24\,618,-2\,024,-66\\
+2&24&162\,037\,416&15\,840\,516&17\,464\,572,-9\,593\,748,-5\,613\,516,-1\,827\,884,\\
+&&&&-379\,040,-47\,168,-3\,132,-84\\
+3&22&23\,748\,585&37\,114&59\,862,-47\,916,-10\,802,-1\,100,-44\\
+3&24&177\,379\,504&498\,428&753\,472,-567\,320,-160\,628,-23\,604,\\
+&&&&-1\,860,-60\\
+\end{array}$
+\end{center}
+
+In degrees $22,24$ we test each cyclic interval for a star with equal first and last edges. Its projection is the union of the commuting equality projections for open star walks $u$ with this property. Bending the last half of $uu^{rev}$ gives the corresponding equality projection in $D_2$, since the tree has diameter at most 2. A color word satisfying those equalities traces a quotient of the star in the Cayley tree. Conversely, an interval tracing such a star realizes its own test.
+
+As in Lemma~\ref{turnsectors}, a positive test fixes the diagram tensor and every term of a negative test projection strictly coarsens it, giving a unitriangular basis change. To enumerate refinements in a sector, impose equality of the first and last edges on each positive interval. Every repeated edge inside it bounds a positive subinterval, so these conditions preserve its star. A negative interval stays negative on refinement because a quotient of a star is a star. A forbidden single fold also preserves the tests, since a newly positive test would give a star-word projection taking the retained tensor to its omitted one-fold coarsening.
+
+Order the omitted diagrams from finer to coarser. Their rows in the component M\"obius matrix form a unit upper triangular matrix $Z_0$. Right multiplication by $Z_0^{-1}$ gives $\binom{I}{A}$. For the diagonal matrix $W$ of supporting tree weights, complementary minors and Cauchy--Binet give
+\[
+ \det W\cdot\det\!\left(\binom{I}{A}^{t}W^{-1}\binom{I}{A}\right)
+ =\det\!\left(\binom{-A^t}{I}^{t}W\binom{-A^t}{I}\right).
+\]
+The matrix on the right has polynomial entries. Summing the maximum entry degree in each row bounds the determinant degree. We check equality at one more integer than the larger of this bound and the proposed polynomial's degree, taking all integers above the roots of the weights. Since $D_2\subset D_3$, the tests apply at both stages. For degrees $22,24$, \texttt{check24.py} verifies the star sectors using \texttt{integer\_minor.py} for exact interpolation. Independent tree censuses give the counts in the table. Together with the bound $4s+8$ this proves Theorem D.
+
+\section{Restriction of the factors}
+
+Liberation restricts each family to its noncrossing diagrams. Refinement gives the incidence basis for the first 3 families of Theorem A, while path order gives the free basis after any singleton reduction. To compare the 2 free weights on $NC_e(2n)\subset NC(2n)$, write $d(A)$ and $r(A)$ for the ordinary and monochromatic depths of an arch in the fattening.
+
+\begin{prop}\label{recolor}
+For an even noncrossing partition $\pi$ the ratio of its factors in $H_N^+$ and $S_N^+$ is
+\[
+ \frac{\varphi_H(\pi,x)}{\varphi_S(\pi,x)}
+   =\prod_{A\in\widehat\pi}\frac{v_{r(A)}(q)}{v_{d(A)}(q)},\qquad q^2=x.
+\]
+Only arches whose enclosing chain changes color can contribute a nontrivial ratio.
+\end{prop}
+\begin{proof}
+The normalization $q^{2|\pi|-2n}$ is the same in Theorems~\ref{freeperm} and \ref{freehyp}. The surviving quotients compare the lengths of the 2 chains used at the same closing step. If all ancestors have the color of $A$ the 2 lengths agree.
+\end{proof}
+
+For the inclusion from the classical to the free diagram problem, one can instead ask how the classical exact colorings combine to give one free weight. The answer uses 2 ideals determined by the given diagram. Let $D\subset P(k)$ be closed under coarsening and $J\subset D$ arbitrary. For $R\subset D$ of size $|J|$ let
+\[
+ Z[J,R]=(1_{\pi\le\rho})_{\pi\in J,\,\rho\in R},\qquad
+ C_D(J;x)=\sum_{\substack{R\subset D\\|R|=|J|}}
+              \det Z[J,R]^2\prod_{\rho\in R}\frac{x!}{(x-|\rho|)!}.
+\]
+The coefficients here are squares of integers and depend only on block inclusions. We set $C_D(\emptyset;x)=1$.
+
+\begin{theorem}\label{restrict}
+Take $D=P(k)$ for $S_N\to S_N^+$, or $D=P_e(2n)$ for $H_N\to H_N^+$. In the corresponding free family let $I_\pi=\{\nu:\widehat\nu\preceq\widehat\pi\}$ and $I_\pi^- = I_\pi-\{\pi\}$. Then the free factor is
+\[
+ \varphi(\pi,x)=\frac{C_D(I_\pi;x)}{C_D(I_\pi^-;x)} .
+\]
+Both polynomials in the quotient are determined by refinement in the classical family and path comparison in the free family.
+\end{theorem}
+\begin{proof}
+The exact-coloring identity gives $G_J=Z[J,D]\,diag(\frac{x!}{(x-|\rho|)!})\,Z[J,D]^t$ by restriction to the rows in $J$. Cauchy--Binet yields $\det G_J=C_D(J;x)$. Both $I_\pi$ and $I_\pi^-$ are ideals, so their 2 determinants are products of the free weights by Theorems~\ref{freeperm} and \ref{freehyp}. The denominator is monic and their quotient is the single indicated weight.
+\end{proof}
+
+For example, the path order on $NC_e(4)$ lists $12|34,1234,14|23$ in that order. The successive ideal determinants are
+\[
+ 1,\qquad x^2,\qquad x^2(x-1),\qquad x^3(x-1)^2 .
+\]
+The 2 adjacent pairs may have different colors or the same color, giving the first sum $\frac{x!}{(x-2)!}+\frac{x!}{(x-1)!}=x^2$. For the second ideal the incidence minor uses both kernels and gives $\frac{x!}{(x-2)!}\cdot\frac{x!}{(x-1)!}$. The successive ratios are $x^2,x-1,x(x-1)$. The group-theoretical category for $H_N^*$ happens to have exactly the same 3 diagrams in this degree. Its incidence basis assigns them $x(x-1),x,x(x-1)$ in the same order. Equality of the Gram matrices therefore allows different factorizations when different diagram bases are used.
+
+There is a corresponding restriction formula for $O_N\to O_N^+$. Here the classical factors are eigenvalues, so the coefficients of the comparison come from the permutation action of $S_{2n}$ on the set $\mathcal M=P_2(2n)$ of matchings. For a Young diagram $\lambda$ of size $n$ define a matrix on $\mathcal M$ by
+\[
+ P_\lambda(\pi,\nu)=\frac{f^{2\lambda}}{(2n)!}
+     \sum_{\substack{g\in S_{2n}\\g\nu=\pi}}\chi^{2\lambda}(g^{-1}),
+\]
+where $\chi^{2\lambda}$ is the irreducible symmetric group character of shape $2\lambda$. For any $J\subset\mathcal M$ form the homogeneous polynomial
+\[
+ B_J(t)=\det\left(\sum_{\lambda\vdash n}t_\lambda P_\lambda[J,J]\right),
+ \qquad B_\emptyset=1 .
+\]
+This construction uses just the permutation action on ordinary pairings and the symmetric group character table.
+
+\begin{samepage}
+\begin{theorem}\label{orthres}
+The coefficients of $B_J$ are positive or zero, are rational, and sum to $1$. For a noncrossing pairing $\alpha$ let $I$ be its principal ideal in the ordinary Dyck path order and put $I^-=I-\{\alpha\}$. Then
+\[
+ L_\alpha(x)=\frac{B_I\big((C_\lambda(x))_\lambda\big)}
+                   {B_{I^-}\big((C_\lambda(x))_\lambda\big)} .
+\]
+For a noncrossing bistochastic diagram with paired part $\alpha$ and $s$ singletons, the same quotient at $x-1$, multiplied by $x^s$, gives its free factor.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+The matrices $P_\lambda$ are the images of the central character projections under the permutation representation on matchings. The orthogonal Gram spectral decomposition used in Theorem~\ref{orth} gives pairwise orthogonal real projections summing to the identity and
+\[
+ G_{\mathcal M}(x)=\sum_{\lambda\vdash n} C_\lambda(x)P_\lambda .
+\]
+Choose an orthonormal basis for each summand and assemble their columns into an orthogonal matrix $U$. The full pencil $\sum t_\lambda P_\lambda$ is $U\,diag(t_{\lambda(i)})U^t$, with $\lambda(i)$ recording the summand of column $i$. Cauchy--Binet on the rows indexed by $J$ gives
+\[
+ B_J(t)=\sum_{|K|=|J|}\det U[J,K]^2\prod_{i\in K}t_{\lambda(i)}.
+\]
+Thus all coefficients are positive or zero. The character formula makes them rational, and setting every $t_\lambda=1$ gives $B_J(1)=1$. On substituting the spectral values we recover $\det G_J(x)$. The one-color path formula on $I$ and $I^-$ now gives the quotient. Proposition~\ref{single} supplies the bistochastic assertion.
+\end{proof}
+
+For the 3 matchings on 4 points the 2 projectors are the projection onto constants and its orthogonal complement. Denote their respective spectral variables by $v$ and $u$. For the adjacent pairing alone the polynomial is $(v+2u)/3$, and for the 2 noncrossing pairings together it is $u(2v+u)/3$. With $v=x(x+2)$ and $u=x(x-1)$ these become $x^2$ and $x^2(x^2-1)$. Their ratio explains how the nested free pairing gets its factor $x^2-1$ from the 2 classical eigenspaces.
+
+The 2 restriction formulas express the free weights of the original 4 liberations in classical data. The incidence minors and the character projections generally involve diagrams besides the one whose weight is sought. On the free side, the depth products evaluate these quotients from the one diagram alone.
+
+We collect all 10 rules of Theorem A below. In the table $s$ is the number of singletons, $\pi'$ deletes them, $\lambda$ is half the transposed insertion shape of the endpoint involution, and $\mu$ is the insertion shape of the odd-to-even permutation. Write $q^2=x$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Partitions & Factor of $\pi$\\
+\midrule
+$S_N$ & all & $\frac{x!}{(x-|\pi|)!}$\\
+$H_N$ & even blocks & $\frac{x!}{(x-|\pi|)!}$\\
+$H_N^*$ & balanced blocks & $\frac{x!}{(x-|\pi|)!}$\\
+$O_N$ & pairings & $C_{\lambda(\pi)}(x)$\\
+$O_N^*$ & odd-to-even pairings & $A_{\mu(\pi)}(x)$\\
+$B_N$ & singletons and pairs & $x^s C_{\lambda(\pi')}(x-1)$\\
+\midrule
+$O_N^+$ & noncrossing pairings & $L_\pi(x)$\\
+$B_N^+$ & noncrossing singletons and pairs & $x^sL_{\pi'}(x-1)$\\
+$S_N^+$ & noncrossing & $q^{2|\pi|-k}L_{\widehat\pi}(q)$\\
+$H_N^+$ & noncrossing even blocks & $q^{2|\pi|-k}L^{abba\ldots}_{\widehat\pi}(q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the last line uses both loop weights equal to $q$. In the reflection interval there is a specific gap between the colored and tree constructions. For $2\le s<\infty$ the category of $H_N^{\diamond s}$ contains the crossing partition $p_2=(abba)^2$, so doubling does not turn the entire family into planar pairings. For 4 turns the boundary of a triangular array gives an explicit norm in arbitrary degree. For the determinant, the coloring polynomial $\Phi_\pi$ suggests a rule with no restriction on the turns.
+
+\begin{samepage}
+\begin{question}
+For each finite $s\ge2$, do we have
+\[
+  \det G_{D_s(k)}(x)=\prod_{\pi\in D_s(k)}\Phi_\pi(x)
+\]
+in every degree? The first degree beyond the general result is $4s+10$. The first degree still open at any stage is $26$, where the outstanding cases are $s=2,3,4$.
+\end{question}
+\end{samepage}
+
+The criterion for coarsening and the colored path order give 2 cases where a family retains the factors of a larger family. By the classification of Raum and Weber \cite{RW}, the finite diamond stages $2\le s<\infty$ are the only orthogonal easy families for which a direct factor on one diagram remains to be determined in general. The recursion of Theorem~\ref{diamond-rec} already gives their determinants in all degrees. A representation-theoretic induction or restriction procedure relating these choices of factors under general liberation also remains open.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{BBCC} T. Banica, S.T. Belinschi, M. Capitaine and B. Collins, Free Bessel laws, \textit{Canad. J. Math.} \textbf{63} (2011), 3--37.
+
+\bibitem{BBC} T. Banica, J. Bichon and B. Collins, The hyperoctahedral quantum group, \textit{J. Ramanujan Math. Soc.} \textbf{22} (2007), 345--384.
+
+\bibitem{BC} T. Banica and S. Curran, Decomposition results for Gram matrix determinants, \textit{J. Math. Phys.} \textbf{51} (2010), 113503.
+
+\bibitem{BCS} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1--26.
+
+\bibitem{BS} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \textit{Adv. Math.} \textbf{222} (2009), 1461--1501.
+
+\bibitem{BV} T. Banica and R. Vergnioux, Fusion rules for quantum reflection groups, \textit{J. Noncommut. Geom.} \textbf{3} (2009), 327--359.
+
+\bibitem{beiss} J.S. Beissinger, Similar constructions for Young tableaux and involutions, and their application to shiftable tableaux, \emph{Discrete Math.} \textbf{67} (1987), 149--163.
+
+\bibitem{bj} D. Bisch and V.F.R. Jones, Algebras associated to intermediate subfactors, \emph{Invent. Math.} \textbf{128} (1997), 89--157.
+
+\bibitem{Cai11} X. Cai, A Gram determinant for Lickorish's bilinear form, \textit{Math. Proc. Cambridge Philos. Soc.} \textbf{151} (2011), 83--94.
+
+\bibitem{cp} Q. Chen and J.H. Przytycki, The Gram matrix of a Temperley--Lieb algebra is similar to the matrix of chromatic joins, \emph{Commun. Contemp. Math.} \textbf{10} (2008), 849--855.
+
+\bibitem{crossing} Codex, Banica and Claude, Crossing distances and quantum reflection groups, zenodo:24576319 (2026).
+
+\bibitem{cm} B. Collins and S. Matsumoto, On some properties of orthogonal Weingarten functions, \emph{J. Math. Phys.} \textbf{50} (2009), 113516.
+
+\bibitem{DF98} P. Di Francesco, Meander determinants, \textit{Comm. Math. Phys.} \textbf{191} (1998), 543--583.
+
+\bibitem{DFGG} P. Di Francesco, O. Golinelli and E. Guitter, Meanders and the Temperley--Lieb algebra, \textit{Comm. Math. Phys.} \textbf{186} (1997), 1--59.
+
+\bibitem{GX} I.M. Gessel and G. Xin, The generating function of ternary trees and continued fractions, \textit{Electron. J. Combin.} \textbf{13} (2006), R53.
+
+\bibitem{hlr} C. Howat, R. Laugwitz and M. Ray, Temperley--Lieb categories with coloured regions and Jones--Wenzl projectors, arXiv:2510.20613 (2025).
+
+\bibitem{hussein} A.B. Hussein, Gram determinant for cell representations, \emph{Gulf J. Math.} \textbf{22} (2026), 1--8.
+
+\bibitem{KL94} L.H. Kauffman and S.L. Lins, Temperley--Lieb Recoupling Theory and Invariants of $3$-Manifolds, Ann. of Math. Stud. 134, Princeton University Press, 1994.
+
+\bibitem{ks} V. Kodiyalam and V.S. Sunder, Temperley--Lieb and non-crossing partition planar algebras, \emph{Contemp. Math.} \textbf{456} (2008), 61--72.
+
+\bibitem{lind} B. Lindstr\"om, Determinants on semilattices, \emph{Proc. Amer. Math. Soc.} \textbf{20} (1969), 207--208.
+
+\bibitem{RW14} S. Raum and M. Weber, The combinatorics of an algebraic class of easy quantum groups, \textit{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{17} (2014), 1450016.
+
+\bibitem{RW15} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \textit{J. Noncommut. Geom.} \textbf{9} (2015), 1261--1293.
+
+\bibitem{RW} S. Raum and M. Weber, The full classification of orthogonal easy quantum groups, \textit{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+
+\bibitem{Wang95} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+
+\bibitem{Wang98} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+
+\bibitem{We13} M. Weber, On the classification of easy quantum groups, \emph{Adv. Math.} \textbf{245} (2013), 500--533.
+
+\bibitem{We87} H. Wenzl, On sequences of projections, \textit{C. R. Math. Rep. Acad. Sci. Canada} \textbf{9} (1987), 5--9.
+
+\bibitem{Wor87} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+
+\bibitem{Wor88} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+
+\bibitem{zj} P. Zinn-Justin, Jucys--Murphy elements and Weingarten matrices, \emph{Lett. Math. Phys.} \textbf{91} (2010), 119--127.
+\end{thebibliography}
+\end{document}

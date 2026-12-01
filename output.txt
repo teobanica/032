@@ -1,0 +1,49 @@
+58 full Gram determinants agree at x = 9 (degrees 1 through 6).
+All 12 degree-six weights agree symbolically, and all 12 Gram minor ratios agree at x = 9.
+The 55 by 55 degree-eight Gram determinant agrees at x = 9 and x = 16.
+Tree-walk Gram determinants agree in degrees 4, 6, 8 at x = 7 (3, 12, 57 diagrams).
+The first tree-root multiplicity excess is 3, 5, 7, 9 for j = 1, 2, 3, 4.
+The marked-arch counts agree for each color through 10 original points.
+All tree refinements of p_r and their Mobius corrections agree for r = 2 through 7.
+k = 6, tree walks = 12, omitted = 0, exponents = [12, 14, 2]
+k = 8, tree walks = 57, omitted = 0, exponents = [57, 88, 22, 2]
+k = 10, tree walks = 303, omitted = 0, exponents = [303, 562, 182, 32, 2]
+k = 12, tree walks = 1747, omitted = 3, exponents = [1744, 3714, 1384, 348, 44, 2]
+  aabccbaabcddcb   (x - 1)**2/(x - 2)**2
+  aabbcddcaacddc   (x - 1)/(x - 3)
+  aabbcddcbbcddc   (x - 1)**2/(x - 2)**2
+  aaaabccbaabccb   (x - 1)**2/(x - 2)**2
+  aaabbaccabbacc   (x - 1)**2/(x - 2)**2
+k = 14, tree walks = 10727, omitted = 70, exponents = [10657, 25384, 10264, 3250, 618, 58, 2]
+The four-time distance test agrees with every tree coarsening in degrees 8 and 10.
+The norm recursion agrees with direct small determinants and isolates nine corrected rows at degree 12.
+k = 16, tree walks = 69331, omitted = 1052, exact rational pivots = 1052
+Correction exponents at 1, 2, 3, 4: [1704, -1352, -328, -24]
+Full exponents at 0 through 7: [68279, 178742, 75924, 28224, 7122, 1030, 74, 2]
+s = 2, k = 14, rotation orbits = 5, omitted = 70; the two pivot multiplicities are 56 and 14.
+s = 3, k = 18, rotation orbits = 7, omitted = 126; the two pivot multiplicities are 108 and 18.
+s = 4, k = 22, rotation orbits = 9, omitted = 198; the two pivot multiplicities are 176 and 22.
+s = 5, k = 26, rotation orbits = 11, omitted = 286; the two pivot multiplicities are 260 and 26.
+Four-turn weights diagonalize the projected join graphs at x=9; 15 ordered length/stage cases, 113 individual diagonal entries through degree 16.
+r=3: 42 singleton turn classes and 14 paired classes agree symbolically.
+r=4: 90 singleton turn classes and 18 paired classes agree symbolically.
+r=5: 154 singleton turn classes and 22 paired classes agree symbolically.
+r=6: 234 singleton turn classes and 26 paired classes agree symbolically.
+Cyclic-gap test agrees with every elementary fold in 12761 allowed walks in degrees 8, 10, 12 and 14 at stage 2.
+abccbaabddba has coloring factor x*(x-1)^3.
+stage 2 degree 12 retained 1744 omitted 3 sector orbits 1 correction exponents {1: 6, 2: -6}
+stage 2 degree 14 retained 10657 omitted 70 sector orbits 4 correction exponents {1: 126, 2: -112, 3: -14}
+stage 2 degree 16 retained 68279 omitted 1052 sector orbits 44 correction exponents {1: 1704, 2: -1352, 3: -328, 4: -24}
+stage 2 degree 18 retained 454892 omitted 13071 sector orbits 360 correction exponents {1: 19110, 2: -13632, 3: -4758, 4: -684, 5: -36}
+stage 3 degree 16 retained 69327 omitted 4 sector orbits 1 correction exponents {1: 8, 2: -8}
+stage 3 degree 18 retained 467837 omitted 126 sector orbits 6 correction exponents {1: 234, 2: -216, 3: -18}
+B#* degree 0 diagrams 1 verified at 4 and 7 over Z
+B#+ degree 0 diagrams 1 verified at 4 and 7 over Z
+B#* degree 2 diagrams 2 verified at 4 and 7 over Z
+B#+ degree 2 diagrams 2 verified at 4 and 7 over Z
+B#* degree 4 diagrams 7 verified at 4 and 7 over Z
+B#+ degree 4 diagrams 7 verified at 4 and 7 over Z
+B#* degree 6 diagrams 34 verified at 4 and 7 over Z
+B#+ degree 6 diagrams 30 verified at 4 and 7 over Z
+B#* degree 8 diagrams 209 verified at 4 and 7 modulo 1009 and 1013
+B#+ degree 8 diagrams 143 verified at 4 and 7 modulo 1009 and 1013
